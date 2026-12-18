@@ -49,3 +49,4 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 - Keep the README table in sync: regenerate it whenever an agent is added, changed, or removed.
 - Role reviewers use a finding prefix (PROD, ENG, OPS, CX, BIZ, FIN, RISK, GRO, LEAD, ART) so findings can be traced in a ledger.
 - `leadership-panel` runs the role reviewers in parallel and consolidates their findings.
+- Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens; add a new agent instead.
