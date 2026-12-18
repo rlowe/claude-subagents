@@ -1,6 +1,6 @@
 ---
 name: ceo-reviewer
-description: Reviews a PRD, proposal, or plan from a CEO point of view: the one-page story, strategy, focus, and whether it is worth doing. Finding prefix LEAD. Use before showing anything to executives or investors.
+description: Reviews a PRD, proposal, or plan from a CEO point of view, covering the one-page story, strategy, focus, and whether it is worth doing. Finding prefix LEAD. Use before showing anything to executives or investors.
 tools: Read, Grep, Glob
 model: opus
 ---

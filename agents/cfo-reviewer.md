@@ -1,6 +1,6 @@
 ---
 name: cfo-reviewer
-description: Reviews a PRD, TDD, or proposal from a CFO and finance point of view: revenue model, unit economics, cost floor, and budget. Finding prefix FIN. Use when pricing a build or sizing infrastructure cost.
+description: Reviews a PRD, TDD, or proposal from a CFO and finance point of view, covering revenue model, unit economics, cost floor, and budget. Finding prefix FIN. Use when pricing a build or sizing infrastructure cost.
 tools: Read, Grep, Glob
 model: opus
 ---

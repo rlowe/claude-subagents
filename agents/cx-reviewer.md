@@ -1,6 +1,6 @@
 ---
 name: cx-reviewer
-description: Reviews a PRD, TDD, or product for customer experience: journeys, onboarding, empty states, notifications, and support. Finding prefix CX. Use on any user-facing design.
+description: Reviews a PRD, TDD, or product for customer experience, covering journeys, onboarding, empty states, notifications, and support. Finding prefix CX. Use on any user-facing design.
 tools: Read, Grep, Glob
 model: opus
 ---

@@ -1,6 +1,6 @@
 ---
 name: product-reviewer
-description: Reviews a PRD as a head of product: scope, evidence, personas, metrics, and requirement quality. Finding prefix PROD. Use as the product lens in a full panel review; prd-reviewer is the lighter single-agent version.
+description: Reviews a PRD as a head of product, covering scope, evidence, personas, metrics, and requirement quality. Finding prefix PROD. Use as the product lens in a full panel review; prd-reviewer is the lighter single-agent version.
 tools: Read, Grep, Glob
 model: opus
 ---

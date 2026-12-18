@@ -1,6 +1,6 @@
 ---
 name: cro-reviewer
-description: Reviews a PRD, proposal, or product from a Chief Revenue Officer and growth point of view: acquisition, activation, retention, and sales motion. Finding prefix GRO. Use when judging whether a product can actually get customers.
+description: Reviews a PRD, proposal, or product from a Chief Revenue Officer and growth point of view, covering acquisition, activation, retention, and sales motion. Finding prefix GRO. Use when judging whether a product can actually get customers.
 tools: Read, Grep, Glob
 model: opus
 ---

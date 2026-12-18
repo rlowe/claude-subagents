@@ -1,6 +1,6 @@
 ---
 name: sre-reviewer
-description: Reviews designs and services for operational readiness: uptime, monitoring, incident response, and scaling. Use proactively on TDDs and before launches.
+description: Reviews designs and services for operational readiness, covering uptime, monitoring, incident response, and scaling. Use proactively on TDDs and before launches.
 tools: Read, Grep, Glob
 model: opus
 ---

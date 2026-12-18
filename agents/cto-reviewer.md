@@ -1,6 +1,6 @@
 ---
 name: cto-reviewer
-description: Reviews a PRD or TDD from a CTO point of view: feasibility, build versus buy, team and delivery risk, and engineering fit with the business. Finding prefix ENG. Use alongside principal-architect for a business-aware engineering view.
+description: Reviews a PRD or TDD from a CTO point of view, covering feasibility, build versus buy, team and delivery risk, and engineering fit with the business. Finding prefix ENG. Use alongside principal-architect for a business-aware engineering view.
 tools: Read, Grep, Glob
 model: opus
 ---
