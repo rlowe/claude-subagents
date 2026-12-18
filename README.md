@@ -105,6 +105,18 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [roofing-contractor-reviewer](agents/roofing-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from a roofing contractor's view, covering measurement, storm-surge sales, insurance claims work, and crew scheduling. Finding prefix ROOF. Use on anything a roofing company would use. |
 | [general-contractor-reviewer](agents/general-contractor-reviewer.md) | opus | Reviews field-service and construction software PRDs from a general contractor's view, covering licensing, bonding, contracts, change orders, liens, and subcontractor management. Finding prefix GC. Use on estimating, project, or billing tools for residential or light commercial work. |
 
+### Pharmaceutical
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [gxp-validation-reviewer](agents/gxp-validation-reviewer.md) | opus | Reviews pharma software and data systems for GxP computer system validation, 21 CFR Part 11 and EU Annex 11 compliance, and data integrity. Finding prefix GXP. Use on any system that creates or stores regulated records. |
+| [clinical-trial-reviewer](agents/clinical-trial-reviewer.md) | opus | Reviews software for clinical trial operations such as EDC, CTMS, eTMF, eConsent, and randomization for GCP compliance and data quality. Finding prefix GCP. Use on any trial-facing system. |
+| [pharmacovigilance-reviewer](agents/pharmacovigilance-reviewer.md) | opus | Reviews systems and processes for adverse event intake, case processing, signal detection, and regulatory safety reporting. Finding prefix PV. Use on any feature that captures or processes safety information. |
+| [gmp-manufacturing-quality-reviewer](agents/gmp-manufacturing-quality-reviewer.md) | opus | Reviews pharma manufacturing and lab systems such as MES, LIMS, and QMS for GMP compliance, batch record integrity, and quality event handling. Finding prefix GMP. Use on production, laboratory, or quality software. |
+| [pharma-regulatory-affairs-reviewer](agents/pharma-regulatory-affairs-reviewer.md) | opus | Reviews pharma software and processes for regulatory submission, labeling, and post-approval commitment tracking. Finding prefix RA. Use on regulatory information management and submission tooling. |
+| [pharma-commercial-compliance-reviewer](agents/pharma-commercial-compliance-reviewer.md) | opus | Reviews pharma commercial software and programs for promotional compliance, healthcare professional interactions, transparency reporting, and patient support program risk. Finding prefix PCC. Use on CRM, marketing, field, and patient program tools. |
+| [pharma-supply-chain-reviewer](agents/pharma-supply-chain-reviewer.md) | opus | Reviews pharma supply chain software for serialization, cold chain, controlled substances, and distribution compliance. Finding prefix PSC. Use on warehouse, distribution, and track-and-trace systems. |
+
 ### AI
 
 | Agent | Model | Purpose |
