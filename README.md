@@ -44,6 +44,8 @@ When a review ends with open owner questions, it asks whether you want to answer
 
 To run a single pass by hand: `/doc-review docs/PRD.md model=sonnet questions=docs/QUESTIONS.md`. Reviews edit your documents by default. Say `dryrun` (for example `/doc-review docs/PRD.md dryrun`) for a review that makes no edits and writes only the ledger. In a dryrun this is an instruction, not a permission block, so `/doc-review` ends by running `git status` and reporting any file changed outside `docs/reviews/`.
 
+**Team reports.** Say `report` (for example `/doc-review-cycle docs/policies/data-classification.md report`) when you want a document for the internal teams to review instead of changes to the policy. A report run is read-only like `dryrun`, runs the full Haiku, Sonnet, Opus cycle, and ends by writing `docs/reviews/YYYY-MM-DD-<name>-team-report.md`: a summary, findings grouped by owning team with proposed wording, a decisions-needed table, items for counsel to verify, and disagreements that stayed open. It skips the offer to ask the open questions because they are in the report.
+
 Because edits are the default, Claude Code's default permission mode will ask you to approve each edit. To let reviews run without stopping, switch Claude Code to its accept-edits mode, or allow edits to your docs folders in your settings.
 
 **Google Docs.** The target and the questions file can be Google Doc URLs. The coordinator reads them through the Google Docs connector (it must be connected in Claude Code), saves a markdown snapshot for the reviewers, and with `apply` makes small in-place edits to the doc. The ledger is saved to `docs/reviews/` in the current repository.
