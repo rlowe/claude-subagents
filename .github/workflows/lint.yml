@@ -4,12 +4,12 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      # This repository uses SHA-256 object IDs, which actions/checkout cannot fetch, so clone with git directly.
-      - name: Clone
-        run: |
-          git clone --depth 1 --branch "${{ github.head_ref || github.ref_name }}" "https://github.com/${{ github.repository }}.git" repo
+      # v6.0.3 or later is needed because this repository uses SHA-256 object IDs.
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
-      - run: python repo/scripts/lint.py
-      - run: bash repo/scripts/test-install.sh
+      - run: python scripts/lint.py
+      - run: bash scripts/test-install.sh
