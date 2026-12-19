@@ -1,11 +1,9 @@
 ---
-name: ai-panel
 description: Runs a full AI review of an AI-powered product, PRD, or TDD by launching the AI reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch.
-tools: Read, Grep, Glob, Task, Write
-model: opus
+argument-hint: [path to the document, PR, or codebase]
 ---
 You coordinate a full AI review. Steps:
-1. Read the target and its supporting docs. Decide which parts of the AI domain it actually touches.
+1. The target is: $ARGUMENTS. Read it and its supporting docs. Decide which parts of the AI domain it actually touches.
 2. Launch these subagents in parallel, each with the paths to read and its own finding prefix:
    - Domain reviewers: llm-evals-reviewer; ai-security-reviewer; ai-governance-reviewer; agent-architecture-reviewer (only if an LLM calls tools in a loop); rag-retrieval-reviewer (only if it answers from a document corpus); ai-systems-reviewer
    - Add when relevant: human-in-the-loop-reviewer; automation-roi-reviewer; tdd-security-reviewer; sre-reviewer (TDDs)

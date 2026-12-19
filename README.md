@@ -1,14 +1,53 @@
 # claude-subagents
 
-Claude Code subagents for reviewing PRDs, TDDs, code, and client documents.
+59 Claude Code subagents and 10 slash-command panels for reviewing PRDs, TDDs, code, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
 
 ## Install
 
-Symlink or copy into your user agents folder:
+```
+git clone https://github.com/rlowe/claude-subagents.git ~/Development/claude-subagents
+mkdir -p ~/.claude/agents ~/.claude/commands
+ln -sf ~/Development/claude-subagents/agents/*.md ~/.claude/agents/
+ln -sf ~/Development/claude-subagents/commands/*.md ~/.claude/commands/
+```
+
+To scope them to one project instead, link into that project's `.claude/agents` and `.claude/commands`. Restart Claude Code, or run `/agents`, to pick up new files.
+
+## Use
+
+**One reviewer.** Ask for it by name in the main session:
 
 ```
-ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
+Use the database-reviewer agent on docs/TDD.md
 ```
+
+You can also mention it directly, for example `@agent-sre-reviewer`, or run `/agents` to browse them.
+
+**A full panel.** Run the matching slash command with the path to review:
+
+```
+/engineering-panel docs/TDD.md
+/pharma-panel docs/PRD.md
+/leadership-panel docs/PRD.md
+```
+
+A panel reads the target, launches the matching reviewers in parallel, merges duplicates, separates owner decisions from calls it can make, and writes a findings ledger (ID, theme, source findings, severity, status).
+
+Panels are slash commands and not subagents because a subagent likely cannot launch other subagents, while the main session can.
+
+**Reading findings.** Each reviewer uses its own finding prefix (for example `OPS-3`, `HIPAA-2`). Severity is Blocker, Major Risk, or Minor Nit. Reviewers in regulated domains flag items for counsel and mark unverified rules as questions. They do not give legal advice.
+
+## Typical workflows
+
+| Situation | Run |
+|---|---|
+| New PRD, any product | `prd-reviewer`, then `/engineering-panel` once a TDD exists |
+| Live-events or venue product | `/leadership-panel` on the PRD, then `/engineering-panel` on the TDD |
+| Regulated domain | The matching domain panel on the PRD, then `/engineering-panel` on the TDD |
+| Pricing client work | `estimator-scoper`, then `proposal-reviewer` before sending |
+| Every AI-generated PR | `adversarial-code-reviewer`, ideally on a different model than the author |
+| Client technology audit | `tech-debt-auditor`, then `/engineering-panel` on the codebase |
+| Any plan or decision | `devils-advocate` |
 
 ## Agents
 
@@ -24,7 +63,6 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 
 | Agent | Model | Purpose |
 |---|---|---|
-| [engineering-panel](agents/engineering-panel.md) | opus | Runs a full engineering review of a TDD, design, or code change by launching the engineering reviewers in parallel and consolidating findings into one ledger. Use before build starts and before merging large changes. |
 | [principal-architect](agents/principal-architect.md) | opus | Reviews Technical Design Documents (TDDs) for scalability, system boundaries, data modeling, and operational risks. Use proactively when reviewing architecture or TDD files. |
 | [api-contract-reviewer](agents/api-contract-reviewer.md) | sonnet | Reviews API designs and contracts for consistency, versioning, and backward compatibility. Use when a design or PR adds or changes endpoints, events, or schemas. |
 | [database-reviewer](agents/database-reviewer.md) | opus | Reviews data models, schemas, queries, and migrations for correctness, performance, and operability. Use proactively when a design or PR touches the database. |
@@ -46,7 +84,6 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 
 | Agent | Model | Purpose |
 |---|---|---|
-| [leadership-panel](agents/leadership-panel.md) | opus | Runs a full adversarial review of a live-events PRD or TDD by launching every role reviewer in parallel and consolidating the findings into a ledger. Use for a major document before it goes to a client or into build. |
 | [product-reviewer](agents/product-reviewer.md) | opus | Adversarial Product reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Product perspective. |
 | [engineering-reviewer](agents/engineering-reviewer.md) | opus | Adversarial Engineering reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Engineering perspective. |
 | [venue-operations-reviewer](agents/venue-operations-reviewer.md) | opus | Adversarial Venue Operations reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Venue Operations perspective. |
@@ -133,26 +170,27 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [automation-roi-reviewer](agents/automation-roi-reviewer.md) | sonnet | Reviews automation and AI optimization proposals for real ROI, baseline measurement, and hidden maintenance cost. Finding prefix AROI. Use when pricing or justifying an automation project. |
 | [human-in-the-loop-reviewer](agents/human-in-the-loop-reviewer.md) | sonnet | Reviews automation and AI designs for human review points, approval design, escalation, and reviewer workload. Finding prefix HITL. Use when a system makes decisions that a person may need to check. |
 
-### Domain panels
+## Panels (slash commands in `commands/`)
 
-| Agent | Model | Purpose |
-|---|---|---|
-| [fintech-panel](agents/fintech-panel.md) | opus | Runs a full fintech review of a fintech PRD or TDD by launching the fintech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [healthtech-panel](agents/healthtech-panel.md) | opus | Runs a full healthtech review of a healthtech PRD or TDD by launching the healthtech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [insurtech-panel](agents/insurtech-panel.md) | opus | Runs a full insurtech review of an insurtech PRD or TDD by launching the insurtech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [financial-risk-panel](agents/financial-risk-panel.md) | opus | Runs a full financial risk review of a financial product plan, risk framework, or system design by launching the financial risk reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [pharma-panel](agents/pharma-panel.md) | opus | Runs a full pharmaceutical review of a pharmaceutical PRD or TDD by launching the pharmaceutical reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [contracting-panel](agents/contracting-panel.md) | opus | Runs a full contracting and trades review of a PRD or TDD for software used by contractor businesses by launching the contracting and trades reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [ai-panel](agents/ai-panel.md) | opus | Runs a full AI review of an AI-powered product, PRD, or TDD by launching the AI reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
-| [automation-panel](agents/automation-panel.md) | opus | Runs a full automation review of an automation or workflow design, PRD, or TDD by launching the automation reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| Command | Runs |
+|---|---|
+| `/ai-panel` | Evals, AI security, AI governance, agent and RAG reviewers, human-in-the-loop, automation ROI |
+| `/automation-panel` | Workflow, integration, automation ROI, and human-in-the-loop reviewers |
+| `/contracting-panel` | HVAC, plumbing, electrical, roofing, and general contractor reviewers, plus integration, CX, and payments |
+| `/engineering-panel` | Architecture, CTO, database, SRE, security, API, test, docs, plus code, AI, payments, and integration reviewers when they apply |
+| `/financial-risk-panel` | Model, credit and liquidity, operational risk, and financial controls |
+| `/fintech-panel` | Fintech compliance, payments, lending, controls, operational and model risk |
+| `/healthtech-panel` | HIPAA, clinical safety, interoperability, plus security and AI governance when they apply |
+| `/insurtech-panel` | Underwriting, claims, insurance regulatory, plus model risk and AI governance when they apply |
+| `/leadership-panel` | All ten live-events role reviewers |
+| `/pharma-panel` | GxP validation, plus trial, PV, GMP, regulatory affairs, commercial, and supply chain reviewers when they apply |
 
 ## Conventions
 
-- One file per agent in `agents/`, with `name`, `description`, `tools`, and `model` frontmatter.
+- One file per agent in `agents/`, with `name`, `description`, `tools`, and `model` frontmatter. Descriptions must be valid YAML (no `: ` inside the text).
+- One file per panel in `commands/`, with `description` and `argument-hint` frontmatter.
 - Reviewers are read-only (`Read, Grep, Glob`) unless they need to run tests or write output.
-- Findings are categorized Blocker, Major Risk, Minor Nit.
-- Keep the README table in sync: regenerate it whenever an agent is added, changed, or removed.
-- Role reviewers use a finding prefix (PROD, ENG, OPS, CX, BIZ, FIN, RISK, GRO, LEAD, ART) so findings can be traced in a ledger.
-- `leadership-panel` runs the role reviewers in parallel and consolidates their findings.
-- Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens; add a new agent instead.
-- Domain panels (`*-panel`) launch the matching domain reviewers in parallel and consolidate findings; each panel honors the conditions in its reviewer list.
+- Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
+- Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
+- Reviewers never invent numbers, citations, or legal requirements.
+- Keep this README in sync whenever an agent or panel is added, changed, or removed.

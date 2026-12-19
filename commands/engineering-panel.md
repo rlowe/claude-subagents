@@ -1,11 +1,9 @@
 ---
-name: engineering-panel
 description: Runs a full engineering review of a TDD, design, or code change by launching the engineering reviewers in parallel and consolidating findings into one ledger. Use before build starts and before merging large changes.
-tools: Read, Grep, Glob, Task, Write
-model: opus
+argument-hint: [path to the document, PR, or codebase]
 ---
 You coordinate a full engineering review. Steps:
-1. Read the target (TDD, design doc, PR, or codebase path) and its supporting docs. Decide whether it is a design document, a code change, or a whole codebase.
+1. The target is: $ARGUMENTS (TDD, design doc, PR, or codebase path). Read it and its supporting docs. Decide whether it is a design document, a code change, or a whole codebase.
 2. Launch these subagents in parallel, each with the paths to read and its own finding prefix:
    - Always: principal-architect, engineering-reviewer (ENG), database-reviewer, sre-reviewer, tdd-security-reviewer, api-contract-reviewer, test-strategist, documentation-reviewer
    - Code change or codebase: adversarial-code-reviewer
