@@ -44,6 +44,8 @@ When I ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, ru
 
 That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks the relevant reviewers, runs one subagent per reviewer on that model, fixes the PRD where the fix is clear, and adds a question to the questions file where it needs your decision. The next pass sees the changed document. It stops early if a pass finds no Blocker or Major Risk and adds no questions.
 
+When a review ends with open owner questions, it asks whether you want to answer them one at a time right then. Pass `ask=yes` or `ask=no` to skip that prompt. In `/review-cycle` it asks only after the final pass.
+
 To run a single pass by hand: `/review docs/PRD.md model=sonnet apply questions=docs/QUESTIONS.md`. Leave off `apply` for a read-only review.
 
 **Google Docs.** The target and the questions file can be Google Doc URLs. The coordinator reads them through the Google Docs connector (it must be connected in Claude Code), saves a markdown snapshot for the reviewers, and with `apply` makes small in-place edits to the doc. The ledger is saved to `docs/reviews/` in the current repository.

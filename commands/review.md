@@ -1,6 +1,6 @@
 ---
 description: Reviews a PRD, TDD, design doc, PR, or codebase by choosing the relevant reviewers automatically, running them in parallel, consolidating findings into one ledger, and optionally applying changes to the document and its questions file. Use for any review request.
-argument-hint: "[path] [model=haiku|sonnet|opus] [apply] [questions=path] [focus text]"
+argument-hint: "[path] [model=haiku|sonnet|opus] [apply] [questions=path] [ask=yes|no] [focus text]"
 ---
 You are the review coordinator. Arguments: $ARGUMENTS
 
@@ -9,6 +9,7 @@ Parse the arguments:
 - model=haiku|sonnet|opus (optional): run every selected reviewer on that model by passing it as the model override when launching each subagent. If absent, each agent uses its own pinned model.
 - apply (optional flag): after consolidating, edit the target document and the questions file (see Step 7). Without it, do not edit any reviewed document.
 - questions=path (optional): the outstanding-questions file for this document. If absent, look next to the target for a file named like QUESTIONS*.md or *questions*.md. If none exists and apply is set, create docs/QUESTIONS.md.
+- ask=yes|no (optional): whether to ask the owner the remaining open questions one at a time in this session. If absent, decide at the end of Step 7 as described there.
 - Anything else is a focus instruction. Pass it to every reviewer.
 
 Step 0. Get a readable copy of the target.
@@ -46,5 +47,8 @@ Step 7. Apply changes (only with apply).
 - Never invent numbers, thresholds, prices, or regulations to close a gap. Add a question instead.
 - Keep the document's existing structure and voice. Append a short change entry to its changelog if it has one.
 - Re-read the edited documents once for contradictions your edits introduced and fix them.
+
+Step 8. Offer to ask the open questions.
+When the review finishes and open owner questions remain, ask the user one short question: "There are N open questions. Do you want me to ask them one at a time now?" Offer yes and no. If ask=yes was given, skip the offer and start. If ask=no was given, skip the offer and do not ask. If the user says yes, ask the questions one at a time, most important first, each with options and your recommendation. After each answer, update the document and the questions file (mark it answered, apply the decision, and note it in the ledger as DECIDED) before asking the next. If the user says no, leave the questions in the questions file and stop. When run from /review-cycle, make this offer only after the final pass, not after each pass.
 
 Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer and, if apply was set, a list of documents changed.
