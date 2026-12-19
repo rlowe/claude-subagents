@@ -1,6 +1,6 @@
 # claude-subagents
 
-59 Claude Code subagents and 10 slash-command panels for reviewing PRDs, TDDs, code, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
+78 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
 
 ## Install
 
@@ -48,7 +48,7 @@ Because edits are the default, Claude Code's default permission mode will ask yo
 
 **Google Docs.** The target and the questions file can be Google Doc URLs. The coordinator reads them through the Google Docs connector (it must be connected in Claude Code), saves a markdown snapshot for the reviewers, and with `apply` makes small in-place edits to the doc. The ledger is saved to `docs/reviews/` in the current repository.
 
-**Review prompts.** `/doc-review` sends each reviewer the prompt that fits the document: `prompts/prd-review.md` for PRDs and product documents, `prompts/architecture-review.md` for TDDs, designs, and codebases. Edit those files to change what every reviewer is told. Your original prompts are kept verbatim in `prompts/examples/`. Pass your own prompt text in the arguments to override for one run.
+**Review prompts.** `/doc-review` sends each reviewer the prompt that fits the document: `prompts/prd-review.md` for PRDs and product documents, `prompts/architecture-review.md` for TDDs, designs, and codebases, and `prompts/policy-review.md` for policies, standards, and procedures. Edit those files to change what every reviewer is told. Your original prompts are kept verbatim in `prompts/examples/`. Pass your own prompt text in the arguments to override for one run.
 
 **A fixed panel.** Run the matching slash command with the path to review:
 
@@ -167,6 +167,32 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 | [pharma-commercial-compliance-reviewer](agents/pharma-commercial-compliance-reviewer.md) | opus | Reviews pharma commercial software and programs for promotional compliance, healthcare professional interactions, transparency reporting, and patient support program risk. Finding prefix PCC. Use on CRM, marketing, field, and patient program tools. |
 | [pharma-supply-chain-reviewer](agents/pharma-supply-chain-reviewer.md) | opus | Reviews pharma supply chain software for serialization, cold chain, controlled substances, and distribution compliance. Finding prefix PSC. Use on warehouse, distribution, and track-and-trace systems. |
 
+### Policy, security program, and compliance
+
+For corporate policies, standards, and procedures (classification and retention, AI risk, post-quantum posture, access, incident response, and so on). Use `/policy-panel` or let `/doc-review` pick them. These reviewers have `Write` only so they can save their findings file; they never edit the document under review.
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [policy-structure-reviewer](agents/policy-structure-reviewer.md) | opus | Reviews corporate policies, standards, and procedures for structure and enforceability, covering purpose, scope, roles, exceptions, and review cadence. Finding prefix POLS. Use on any policy document before approval. |
+| [control-framework-mapping-reviewer](agents/control-framework-mapping-reviewer.md) | opus | Reviews policies and control statements for mapping to SOC 2, ISO/IEC 27001, NIST CSF, NIST 800-53, and similar frameworks. Finding prefix MAPC. Use when a policy must satisfy a named framework or audit. |
+| [data-classification-retention-reviewer](agents/data-classification-retention-reviewer.md) | opus | Reviews Data Classification and Retention policies for classification scheme, handling rules, retention schedules, legal hold, and disposal. Finding prefix DCR. Use on classification, records, retention, and disposal policies. |
+| [ai-risk-management-policy-reviewer](agents/ai-risk-management-policy-reviewer.md) | opus | Reviews corporate AI Risk Management policies against NIST AI RMF, ISO/IEC 42001, and the EU AI Act for governance, inventory, risk tiering, and lifecycle controls. Finding prefix AIRM. Use on AI governance and AI risk policies. |
+| [ai-acceptable-use-policy-reviewer](agents/ai-acceptable-use-policy-reviewer.md) | opus | Reviews employee-facing AI acceptable use policies for approved tools, data allowed into AI, output review, shadow AI, and disclosure. Finding prefix AIAUP. Use on generative AI use rules for staff. |
+| [post-quantum-crypto-reviewer](agents/post-quantum-crypto-reviewer.md) | opus | Reviews post-quantum cryptography plans and vendor posture documents for crypto inventory, migration roadmap, crypto agility, and harvest-now-decrypt-later exposure. Finding prefix PQC. Use on PQC readiness or vendor posture reviews. |
+| [encryption-key-management-policy-reviewer](agents/encryption-key-management-policy-reviewer.md) | opus | Reviews encryption and key management policies for algorithm standards, key lifecycle, custody, rotation, and recovery. Finding prefix KEYM. Use on cryptography standards and key management policies. |
+| [information-security-policy-reviewer](agents/information-security-policy-reviewer.md) | opus | Reviews top-level information security policies for governance, risk management, control domains, and alignment with ISO/IEC 27001 and SOC 2. Finding prefix ISP. Use on the master security policy. |
+| [access-control-policy-reviewer](agents/access-control-policy-reviewer.md) | opus | Reviews access control and identity policies for least privilege, joiner-mover-leaver, privileged access, authentication, and access reviews. Finding prefix IAM. Use on identity and access management policies. |
+| [incident-response-policy-reviewer](agents/incident-response-policy-reviewer.md) | opus | Reviews incident response and breach notification policies for severity, roles, communication, notification clocks, and testing. Finding prefix IRP. Use on incident response plans and policies. |
+| [business-continuity-dr-policy-reviewer](agents/business-continuity-dr-policy-reviewer.md) | opus | Reviews business continuity and disaster recovery policies for impact analysis, recovery objectives, dependencies, and tested recovery. Finding prefix BCDR. Use on BCP and DR policies and plans. |
+| [third-party-risk-policy-reviewer](agents/third-party-risk-policy-reviewer.md) | opus | Reviews third-party and vendor risk management policies for tiering, due diligence, contract terms, subprocessors, monitoring, and exit. Finding prefix TPRM. Use on vendor risk and procurement security policies. |
+| [privacy-policy-reviewer](agents/privacy-policy-reviewer.md) | opus | Reviews privacy and data protection policies for lawful basis, individual rights, impact assessments, transfers, and breach duties under GDPR, CCPA, and state laws. Finding prefix PRIV. Use on privacy policies and procedures. |
+| [secure-sdlc-change-policy-reviewer](agents/secure-sdlc-change-policy-reviewer.md) | opus | Reviews secure development and change management policies for design review, code review, testing, release gates, and separation of duties. Finding prefix SSDLC. Use on SDLC and change management policies. |
+| [vulnerability-patch-policy-reviewer](agents/vulnerability-patch-policy-reviewer.md) | opus | Reviews vulnerability and patch management policies for scanning scope, severity, remediation timelines, exceptions, and reporting. Finding prefix VULN. Use on vulnerability management and patching standards. |
+| [logging-monitoring-policy-reviewer](agents/logging-monitoring-policy-reviewer.md) | opus | Reviews logging, monitoring, and audit trail policies for coverage, retention, integrity, review, and alerting. Finding prefix LOGM. Use on logging and monitoring standards. |
+| [security-awareness-hr-policy-reviewer](agents/security-awareness-hr-policy-reviewer.md) | opus | Reviews security awareness, personnel security, and acceptable use policies for screening, onboarding, training, discipline, and offboarding. Finding prefix HRSEC. Use on HR-linked security policies. |
+| [cloud-security-policy-reviewer](agents/cloud-security-policy-reviewer.md) | opus | Reviews cloud and infrastructure security policies for shared responsibility, account structure, configuration baselines, network, and data protection. Finding prefix CLOUD. Use on cloud security standards. |
+| [audit-readiness-reviewer](agents/audit-readiness-reviewer.md) | opus | Reviews policies and control narratives for audit readiness, covering whether each statement can be evidenced to an auditor or enterprise customer. Finding prefix AUDR. Use before a SOC 2, ISO, or customer security review. |
+
 ### Contracting and trades (software for contractor businesses)
 
 | Agent | Model | Purpose |
@@ -215,12 +241,13 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 | `/insurtech-panel` | Underwriting, claims, insurance regulatory, plus model risk and AI governance when they apply |
 | `/leadership-panel` | All ten live-events role reviewers |
 | `/pharma-panel` | GxP validation, plus trial, PV, GMP, regulatory affairs, commercial, and supply chain reviewers when they apply |
+| `/policy-panel` | Policy structure, framework mapping, audit readiness, plus the topic reviewers that apply (classification and retention, AI risk and use, post-quantum, key management, access, incident response, continuity, vendors, privacy, SDLC, vulnerability, logging, cloud, people) |
 
 ## Conventions
 
 - One file per agent in `agents/`, with `name`, `description`, `tools`, and `model` frontmatter. Descriptions must be valid YAML (no `: ` inside the text).
 - One file per panel in `commands/`, with `description` and `argument-hint` frontmatter.
-- Reviewers are read-only (`Read, Grep, Glob`) unless they need to run tests or write output.
+- Reviewers have `Read, Grep, Glob`, plus `Write` only to save their findings file, and never edit the document under review.
 - Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
