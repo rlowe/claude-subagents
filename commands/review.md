@@ -1,14 +1,14 @@
 ---
 description: Reviews a PRD, TDD, design doc, PR, or codebase by choosing the relevant reviewers automatically, running them in parallel, consolidating findings into one ledger, and optionally applying changes to the document and its questions file. Use for any review request.
-argument-hint: "[path] [model=haiku|sonnet|opus] [apply] [questions=path] [ask=yes|no] [focus text]"
+argument-hint: "[path] [model=haiku|sonnet|opus] [dryrun] [questions=path] [ask=yes|no] [focus text]"
 ---
 You are the review coordinator. Arguments: $ARGUMENTS
 
 Parse the arguments:
 - path: the target. It can be a local file, a folder, a PR, or a Google Doc URL. If missing, use the document the user just referred to.
 - model=haiku|sonnet|opus (optional): run every selected reviewer on that model by passing it as the model override when launching each subagent. If absent, each agent uses its own pinned model.
-- apply (optional flag): after consolidating, edit the target document and the questions file (see Step 7). Without it, do not edit any reviewed document.
-- questions=path (optional): the outstanding-questions file for this document. If absent, look next to the target for a file named like QUESTIONS*.md or *questions*.md. If none exists and apply is set, create docs/QUESTIONS.md.
+- dryrun (optional flag): a read-only review. Do not edit the target, the questions file, or any other reviewed document. Write only the ledger. If the user's message says dryrun, dry run, or read-only in any form, treat it as this flag. Without dryrun, always apply changes (see Step 7). Do not ask whether to edit. Editing is the default. If the argument apply appears, ignore it, since it is the default.
+- questions=path (optional): the outstanding-questions file for this document. If absent, look next to the target for a file named like QUESTIONS*.md or *questions*.md. If none exists and dryrun is not set, create docs/QUESTIONS.md next to the target (or add an Open questions section for a Google Doc target).
 - ask=yes|no (optional): whether to ask the owner the remaining open questions one at a time in this session. If absent, decide at the end of Step 7 as described there.
 - Anything else is a focus instruction. Pass it to every reviewer.
 
@@ -38,7 +38,7 @@ Merge duplicates across reviewers, group into themes, note where reviewers disag
 Step 6. Write the ledger.
 Save a findings ledger in docs/reviews/ in the target's repository (create the folder if needed), named YYYY-MM-DD-<target-name>-<model or auto>-review.md using today's date. If that filename exists, add -2, -3, and so on. Never overwrite an earlier review. Use columns: ID, theme, source findings, severity, status (OPEN, DECIDED, CALLED, FIXED). Open with coverage: reviewers selected, completed, and skipped. If any selected reviewer did not finish, the first word of the report is INCOMPLETE.
 
-Step 7. Apply changes (only with apply).
+Step 7. Apply changes (always, unless dryrun was set).
 - If the target is a Google Doc, edit it in place with the connector's update tools. Make small targeted edits, not a rewrite, so formatting, comments, and links survive. Re-read the doc after editing to confirm each change landed, then refresh the snapshot for the next pass. If the questions document is a Google Doc, update it the same way. If no questions document exists, add an "Open questions" section at the end of the target. Do not create a mirror copy of the document anywhere. The ledger is a new file and is not a mirror.
 - Fix in the target document every finding that has a clear fix and does not depend on an owner decision or on a fact you do not have. Make the smallest edit that resolves it. Mark those ledger rows FIXED with the section changed.
 - Make calls on small ambiguities, record them as CALLED, and note what you chose.
@@ -51,7 +51,7 @@ Step 7. Apply changes (only with apply).
 Step 8. Offer to ask the open questions.
 When the review finishes and open owner questions remain, ask the user one short question: "There are N open questions. Do you want me to ask them one at a time now?" Offer yes and no. If ask=yes was given, skip the offer and start. If ask=no was given, skip the offer and do not ask. If the user says yes, ask the questions one at a time, most important first, each with options and your recommendation. After each answer, update the document and the questions file (mark it answered, apply the decision, and note it in the ledger as DECIDED) before asking the next. If the user says no, leave the questions in the questions file and stop. When run from /review-cycle, make this offer only after the final pass, not after each pass.
 
-Step 9. Read-only check (when apply was not set).
+Step 9. Read-only check (only when dryrun was set).
 Run git status in the target's repository. List every file that is modified or deleted. The only acceptable changes are new files under docs/reviews/. If any other file changed, say so first in the report, name the files, and show git diff --stat. Do not revert anything yourself. For a Google Doc target, re-read the doc and confirm its text is unchanged from the snapshot.
 
-Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer and, if apply was set, a list of documents changed.
+Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer and the list of documents changed. In a dryrun, state that nothing was changed.

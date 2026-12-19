@@ -46,7 +46,9 @@ That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks t
 
 When a review ends with open owner questions, it asks whether you want to answer them one at a time right then. Pass `ask=yes` or `ask=no` to skip that prompt. In `/review-cycle` it asks only after the final pass.
 
-To run a single pass by hand: `/review docs/PRD.md model=sonnet apply questions=docs/QUESTIONS.md`. Leave off `apply` for a review that makes no edits to your documents. This is an instruction, not a permission block, so `/review` ends by running `git status` and reporting any file changed outside `docs/reviews/`. For a hard guarantee, keep Claude Code in its default permission mode so every edit asks you first.
+To run a single pass by hand: `/review docs/PRD.md model=sonnet questions=docs/QUESTIONS.md`. Reviews edit your documents by default. Say `dryrun` (for example `/review docs/PRD.md dryrun`) for a review that makes no edits and writes only the ledger. In a dryrun this is an instruction, not a permission block, so `/review` ends by running `git status` and reporting any file changed outside `docs/reviews/`.
+
+Because edits are the default, Claude Code's default permission mode will ask you to approve each edit. To let reviews run without stopping, switch Claude Code to its accept-edits mode, or allow edits to your docs folders in your settings.
 
 **Google Docs.** The target and the questions file can be Google Doc URLs. The coordinator reads them through the Google Docs connector (it must be connected in Claude Code), saves a markdown snapshot for the reviewers, and with `apply` makes small in-place edits to the doc. The ledger is saved to `docs/reviews/` in the current repository.
 
@@ -205,7 +207,7 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 
 | Command | Runs |
 |---|---|
-| `/review-cycle` | Haiku, Sonnet, then Opus passes of `/review`, each applying changes and adding questions |
+| `/review-cycle` | Haiku, Sonnet, then Opus passes of `/review`, each editing the document and adding questions |
 | `/review` | Chosen automatically from all installed agents, based on the document |
 | `/ai-panel` | Evals, AI security, AI governance, agent and RAG reviewers, human-in-the-loop, automation ROI |
 | `/automation-panel` | Workflow, integration, automation ROI, and human-in-the-loop reviewers |
