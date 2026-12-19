@@ -136,6 +136,26 @@ class TestVerify(Base):
         self.assertTrue(any("no table" in p for p in self.run_verify(led)))
 
 
+class TestEarlier(Base):
+    def test_every_earlier_id_needs_a_ruling(self):
+        f = self.setup_findings()
+        found, src = V.parse_findings([f])
+        ok = V.verify(LEDGER + "ALP-3 ruled", found, src, earlier=["ALP-1", "BET-1"])
+        self.assertEqual([p for p in ok if "earlier passes" in p], [])
+        many = V.verify(LEDGER, found, src, earlier=[f"OLD-{i}" for i in range(20)])
+        bad = [p for p in many if "earlier passes" in p][0]
+        self.assertTrue(bad.startswith("20 findings") and bad.endswith("..."))
+
+    def test_main_with_earlier(self):
+        f = self.setup_findings()
+        os.makedirs(os.path.join(self.d, "old"))
+        self.put("old/a.md", HDR + frow("OLD-1"))
+        led = self.put("l.md", LEDGER.replace("ALP-2 | m |", "ALP-2, ALP-3 | Minor x1, Major x1 |") + "\nOLD-1 confirmed\n")
+        self.assertEqual(V.main(["--ledger", led, "--findings", f, "--earlier", os.path.join(self.d, "old")]), 0)
+        led2 = self.put("l2.md", LEDGER.replace("ALP-2 | m |", "ALP-2, ALP-3 | Minor x1, Major x1 |"))
+        self.assertEqual(V.main(["--ledger", led2, "--findings", f, "--earlier", os.path.join(self.d, "old")]), 1)
+
+
 class TestMain(Base):
     def test_main_paths(self):
         f = self.setup_findings()

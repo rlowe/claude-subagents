@@ -79,11 +79,15 @@ def parse_tally(cell):
     return None
 
 
-def verify(ledger_text, findings, source):
+def verify(ledger_text, findings, source, earlier=None):
     problems = []
+    if earlier:
+        unruled = sorted(set(earlier) - set(m.group(0) for m in ID.finditer(ledger_text)))
+        if unruled:
+            problems.append(f"{len(unruled)} findings from earlier passes have no ruling in this ledger: {', '.join(unruled[:12])}" + (" ..." if len(unruled) > 12 else ""))
     problems += [f"ledger: {p}" for p in score.check_ledger(ledger_text)]
     cited = set(m.group(0) for m in ID.finditer(ledger_text))
-    for fid in sorted(cited - set(findings)):
+    for fid in sorted(cited - set(findings) - set(earlier or [])):
         problems.append(f"ledger cites {fid}, which is in no findings file")
     left_out = sorted(set(findings) - cited)
     if left_out:
@@ -151,6 +155,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ledger", required=True)
     ap.add_argument("--findings", nargs="+", required=True)
+    ap.add_argument("--earlier", nargs="+", help="findings files or folders from earlier passes; every ID in them must be ruled on in this ledger")
     ap.add_argument("--target", help="the reviewed document; evidence quotes are checked against it")
     ap.add_argument("--max-unverified-quotes", type=float, default=0.05)
     a = ap.parse_args(argv)
@@ -164,7 +169,8 @@ def main(argv=None):
     if a.target:
         with open(a.target, encoding="utf-8") as fh:
             target = fh.read()
-    problems = verify(ledger, findings, source)
+    earlier = list(parse_findings(a.earlier)[0]) if a.earlier else None
+    problems = verify(ledger, findings, source, earlier)
     if target is not None:
         checked, bad = score.quote_check(score.read_rows(a.findings), target)
         rate = len(bad) / checked if checked else 0.0
