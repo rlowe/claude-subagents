@@ -38,7 +38,7 @@ You can also mention it directly, for example `@agent-sre-reviewer`, or run `/ag
 /review-cycle docs/PRD.md questions=docs/QUESTIONS.md
 ```
 
-That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks the relevant reviewers, runs one subagent per reviewer on that model, fixes the PRD where the fix is clear, and adds a question to the questions file where it needs your decision. The next pass sees the changed document. It stops early if a pass finds no Blocker or Major Risk and adds no questions.
+That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks the relevant reviewers, runs one subagent per reviewer on that model, fixes the PRD where the fix is clear, and adds a question to the questions file where it needs your decision. The passes run one after another, and each later pass is adversarial against the earlier model's work. Its reviewers confirm, dispute, or refine every earlier finding, check the earlier edits for errors and invented facts, then report what was missed. It stops early if a pass finds no Blocker or Major Risk and adds no questions.
 
 When a review ends with open owner questions, it asks whether you want to answer them one at a time right then. Pass `ask=yes` or `ask=no` to skip that prompt. In `/review-cycle` it asks only after the final pass.
 
