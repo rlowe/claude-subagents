@@ -133,6 +133,19 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [automation-roi-reviewer](agents/automation-roi-reviewer.md) | sonnet | Reviews automation and AI optimization proposals for real ROI, baseline measurement, and hidden maintenance cost. Finding prefix AROI. Use when pricing or justifying an automation project. |
 | [human-in-the-loop-reviewer](agents/human-in-the-loop-reviewer.md) | sonnet | Reviews automation and AI designs for human review points, approval design, escalation, and reviewer workload. Finding prefix HITL. Use when a system makes decisions that a person may need to check. |
 
+### Domain panels
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [fintech-panel](agents/fintech-panel.md) | opus | Runs a full fintech review of a fintech PRD or TDD by launching the fintech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [healthtech-panel](agents/healthtech-panel.md) | opus | Runs a full healthtech review of a healthtech PRD or TDD by launching the healthtech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [insurtech-panel](agents/insurtech-panel.md) | opus | Runs a full insurtech review of an insurtech PRD or TDD by launching the insurtech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [financial-risk-panel](agents/financial-risk-panel.md) | opus | Runs a full financial risk review of a financial product plan, risk framework, or system design by launching the financial risk reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [pharma-panel](agents/pharma-panel.md) | opus | Runs a full pharmaceutical review of a pharmaceutical PRD or TDD by launching the pharmaceutical reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [contracting-panel](agents/contracting-panel.md) | opus | Runs a full contracting and trades review of a PRD or TDD for software used by contractor businesses by launching the contracting and trades reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [ai-panel](agents/ai-panel.md) | opus | Runs a full AI review of an AI-powered product, PRD, or TDD by launching the AI reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+| [automation-panel](agents/automation-panel.md) | opus | Runs a full automation review of an automation or workflow design, PRD, or TDD by launching the automation reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch. |
+
 ## Conventions
 
 - One file per agent in `agents/`, with `name`, `description`, `tools`, and `model` frontmatter.
@@ -142,3 +155,4 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 - Role reviewers use a finding prefix (PROD, ENG, OPS, CX, BIZ, FIN, RISK, GRO, LEAD, ART) so findings can be traced in a ledger.
 - `leadership-panel` runs the role reviewers in parallel and consolidates their findings.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens; add a new agent instead.
+- Domain panels (`*-panel`) launch the matching domain reviewers in parallel and consolidate findings; each panel honors the conditions in its reviewer list.
