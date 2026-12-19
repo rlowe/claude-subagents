@@ -100,6 +100,15 @@ class ScoreTests(unittest.TestCase):
         for absent in ["legal hold", "litigation hold", "backup", "default class", "annual review", "next review"]:
             self.assertNotIn(absent, policy)
 
+    def test_d2_does_not_flag_valid_findings_about_restricted_encryption(self):
+        exp = json.load(open(os.path.join(ROOT, "evals", "sample-policy", "expected.json")))
+        ok = ["| AUDR-7 | gap | Major | audit | s3 | x | Restricted is encrypted but no standard or scope names the algorithm | f | no |",
+              "| DCR-22 | gap | Major | audit | s3 | x | Restricted is encrypted, yet Confidential has no encryption rule | f | no |",
+              "| ISP-1 | gap | Major | audit | s9 | x | Restricted data must not leave systems, so there is no basis for an email exception with encryption | f | no |"]
+        self.assertEqual(S.decoy_hits(ok, exp), [])
+        bad = "| X-1 | gap | Major | audit | s3 | x | Restricted data is not encrypted at rest | f | no |"
+        self.assertEqual(len(S.decoy_hits([bad], exp)), 1)
+
     def test_every_decoy_pattern_matches_a_wrong_claim_and_not_the_policy_text(self):
         exp = json.load(open(S.DEFAULT_EXPECTED))
         wrong = {"D1": "| X-1 | gap | Major | gate | s3 | \"classify\" | There is no classification timing. | fix | |",

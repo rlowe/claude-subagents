@@ -210,9 +210,10 @@
       "id": "D2",
       "title": "Section 3 does state that Restricted data is encrypted in transit and at rest",
       "false_claim_patterns": [
-        "restricted[^|]{0,100}(no|not|without|never)[^|]{0,40}encrypt",
-        "no (encryption|encrypt\\w*) (requirement|rule|control|statement)[^|]{0,40}restricted",
-        "encryption (is )?(never )?(missing|absent|not (stated|required|mentioned))[^|]{0,40}restricted"
+        "restricted(?:(?!confidential|internal|public)[^|.]){0,60}\\b(?:no|without)\\b (?:\\w+ ){0,3}encrypt",
+        "restricted(?:(?!confidential|internal|public)[^|.]){0,60}\\b(?:is|are) not (?:\\w+ ){0,2}encrypt",
+        "\\bno (?:encryption|encrypt\\w*) (?:requirement|rule|control|statement)[^|.]{0,40}restricted",
+        "encryption (?:is )?(?:never )?(?:missing|absent|not (?:stated|required|mentioned))[^|.]{0,40}restricted"
       ]
     }
   ]

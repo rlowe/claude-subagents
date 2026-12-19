@@ -58,6 +58,10 @@ class TestParts(Base):
         self.assertEqual(found["GAM-1"], "Low")
         self.assertEqual(len(V.expand([f])), 2)
 
+    def test_severity_with_parenthetical_counts_as_plain_severity(self):
+        found, _ = V.parse_findings([self.put("p.md", HDR + frow("ALP-1", "Major (likely)"))])
+        self.assertEqual(found["ALP-1"], "Major")
+
     def test_non_id_rows_skipped(self):
         found, _ = V.parse_findings([self.put("a.md", "| Not | An | Id |\n" + frow("ALP-1"))])
         self.assertEqual(list(found), ["ALP-1"])

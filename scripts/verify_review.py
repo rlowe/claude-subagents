@@ -39,7 +39,8 @@ def parse_findings(paths):
             cells = cells_of(row)
             if not ID.fullmatch(cells[0]):
                 continue
-            found[cells[0]] = next((c.title() for c in cells[1:6] if c.title() in SEV), None)
+            plain = [re.sub(r"\s*\(.*\)\s*$", "", c).title() for c in cells[1:6]]  # "Major (likely)" counts as Major
+            found[cells[0]] = next((c for c in plain if c in SEV), None)
             source[cells[0]] = os.path.splitext(os.path.basename(f))[0].lower()
     return found, source
 
