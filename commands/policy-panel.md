@@ -11,6 +11,9 @@ You coordinate a full policy review. Steps:
    - Cryptography: post-quantum-crypto-reviewer (PQC), encryption-key-management-policy-reviewer (KEYM)
    - Security program: information-security-policy-reviewer (ISP), access-control-policy-reviewer (IAM), incident-response-policy-reviewer (IRP), business-continuity-dr-policy-reviewer (BCDR), vulnerability-patch-policy-reviewer (VULN), cloud-security-policy-reviewer (CLOUD), secure-sdlc-change-policy-reviewer (SSDLC)
    - People and vendors: third-party-risk-policy-reviewer (TPRM), security-awareness-hr-policy-reviewer (HRSEC)
+   - Health data: hipaa-security-policy-reviewer (HIPSEC), hipaa-breach-notification-policy-reviewer (HIPBR), business-associate-management-reviewer (BAM), hipaa-privacy-reviewer (HIPAA) when the policy touches PHI
+   - Card payments: pci-dss-policy-reviewer (PCIP) when the organization stores, processes, or transmits card data
+   - Federal contracts: nist-800-171-policy-reviewer (N171), cmmc-assessment-readiness-reviewer (CMMC), cui-handling-policy-reviewer (CUI), ssp-poam-reviewer (SSP) when the organization handles CUI or has a federal security clause
    Drop reviewers whose topic the policy does not touch and list which you dropped and why.
 3. Consolidate raw findings into themes. For each theme list source finding IDs, severity (Blocker, Major, Minor), and a proposed fix. Merge duplicates across reviewers and note where reviewers disagree, including contradictions between this policy and others in the set.
 4. Separate decisions only the owner can make, items needing counsel or a compliance officer, and calls you can make. Present owner decisions one at a time with options and a recommendation.

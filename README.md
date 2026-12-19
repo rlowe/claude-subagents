@@ -1,6 +1,6 @@
 # claude-subagents
 
-78 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
+86 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
 
 ## Install
 
@@ -193,6 +193,21 @@ For corporate policies, standards, and procedures (classification and retention,
 | [cloud-security-policy-reviewer](agents/cloud-security-policy-reviewer.md) | opus | Reviews cloud and infrastructure security policies for shared responsibility, account structure, configuration baselines, network, and data protection. Finding prefix CLOUD. Use on cloud security standards. |
 | [audit-readiness-reviewer](agents/audit-readiness-reviewer.md) | opus | Reviews policies and control narratives for audit readiness, covering whether each statement can be evidenced to an auditor or enterprise customer. Finding prefix AUDR. Use before a SOC 2, ISO, or customer security review. |
 
+### Sector compliance: health data, card payments, federal contracts
+
+For policies and security plans tied to HIPAA, PCI DSS, NIST SP 800-171, or CMMC. Run by `/policy-panel` when the policy touches the sector, or picked by `/doc-review`. They never state legal deadlines or control numbers from memory.
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [hipaa-security-policy-reviewer](agents/hipaa-security-policy-reviewer.md) | opus | Reviews HIPAA Security Rule policies and procedures for administrative, physical, and technical safeguards, risk analysis, and required documentation. Finding prefix HIPSEC. Use on healthcare security policies and before a HIPAA audit. |
+| [hipaa-breach-notification-policy-reviewer](agents/hipaa-breach-notification-policy-reviewer.md) | opus | Reviews HIPAA breach and incident notification policies for breach definition, risk assessment, notification roles, vendor duties, and documentation. Finding prefix HIPBR. Use on breach response and notification procedures involving PHI. |
+| [business-associate-management-reviewer](agents/business-associate-management-reviewer.md) | opus | Reviews business associate and downstream vendor policies for PHI, covering inventory, BAAs, minimum necessary, subcontractors, and offboarding. Finding prefix BAM. Use on vendor policies where PHI may flow to a third party. |
+| [pci-dss-policy-reviewer](agents/pci-dss-policy-reviewer.md) | opus | Reviews payment card security policies for PCI DSS scope, cardholder data handling, network and access controls, and evidence. Finding prefix PCIP. Use on policies for any organization that stores, processes, or transmits card data. |
+| [nist-800-171-policy-reviewer](agents/nist-800-171-policy-reviewer.md) | opus | Reviews policies and system security plans against NIST SP 800-171 for protecting controlled unclassified information in nonfederal systems. Finding prefix N171. Use when a company handles CUI or must meet a federal contract security clause. |
+| [cmmc-assessment-readiness-reviewer](agents/cmmc-assessment-readiness-reviewer.md) | opus | Reviews documentation and policies for CMMC assessment readiness, covering scoping, objectives, evidence, scoring, and affirmation. Finding prefix CMMC. Use before a CMMC self-assessment or third-party assessment. |
+| [cui-handling-policy-reviewer](agents/cui-handling-policy-reviewer.md) | opus | Reviews controlled unclassified information handling policies for identification, marking, access, storage, transmission, and disposal. Finding prefix CUI. Use on policies for organizations that receive or create CUI. |
+| [ssp-poam-reviewer](agents/ssp-poam-reviewer.md) | opus | Reviews system security plans and plans of action and milestones for accuracy, completeness, and traceability to real systems. Finding prefix SSP. Use on security plans and remediation trackers for federal, CMMC, or customer audits. |
+
 ### Contracting and trades (software for contractor businesses)
 
 | Agent | Model | Purpose |
@@ -241,7 +256,7 @@ For corporate policies, standards, and procedures (classification and retention,
 | `/insurtech-panel` | Underwriting, claims, insurance regulatory, plus model risk and AI governance when they apply |
 | `/leadership-panel` | All ten live-events role reviewers |
 | `/pharma-panel` | GxP validation, plus trial, PV, GMP, regulatory affairs, commercial, and supply chain reviewers when they apply |
-| `/policy-panel` | Policy structure, framework mapping, audit readiness, plus the topic reviewers that apply (classification and retention, AI risk and use, post-quantum, key management, access, incident response, continuity, vendors, privacy, SDLC, vulnerability, logging, cloud, people) |
+| `/policy-panel` | Policy structure, framework mapping, audit readiness, plus the topic reviewers that apply (classification and retention, AI risk and use, post-quantum, key management, access, incident response, continuity, vendors, privacy, SDLC, vulnerability, logging, cloud, people) and the sector reviewers for HIPAA, PCI DSS, NIST 800-171, and CMMC |
 
 ## Conventions
 
