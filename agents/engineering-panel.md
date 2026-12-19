@@ -7,7 +7,7 @@ model: opus
 You coordinate a full engineering review. Steps:
 1. Read the target (TDD, design doc, PR, or codebase path) and its supporting docs. Decide whether it is a design document, a code change, or a whole codebase.
 2. Launch these subagents in parallel, each with the paths to read and its own finding prefix:
-   - Always: principal-architect, cto-reviewer (ENG), database-reviewer, sre-reviewer, tdd-security-reviewer, api-contract-reviewer, test-strategist, documentation-reviewer
+   - Always: principal-architect, engineering-reviewer (ENG), database-reviewer, sre-reviewer, tdd-security-reviewer, api-contract-reviewer, test-strategist, documentation-reviewer
    - Code change or codebase: adversarial-code-reviewer
    - Whole codebase or audit: tech-debt-auditor
    - If the target has LLM features: llm-evals-reviewer (EVAL), ai-security-reviewer (AISEC), agent-architecture-reviewer (AGNT), rag-retrieval-reviewer (RAG), ai-systems-reviewer

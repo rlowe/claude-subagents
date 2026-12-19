@@ -19,14 +19,13 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [prd-reviewer](agents/prd-reviewer.md) | opus | Reviews Product Requirements Documents for clarity, testability, scope, and missing requirements. Use proactively when a PRD is drafted or changed, before it becomes a design doc. |
 | [prd-to-tdd](agents/prd-to-tdd.md) | opus | Converts an approved PRD into an engineering Technical Design Document. Use when a PRD is ready and a TDD must be drafted. |
 | [documentation-reviewer](agents/documentation-reviewer.md) | sonnet | Reviews READMEs, runbooks, ADRs, and design docs for accuracy, completeness, and usability. Use when docs change or before handing a project off. |
-| [product-reviewer](agents/product-reviewer.md) | opus | Reviews a PRD as a head of product, covering scope, evidence, personas, metrics, and requirement quality. Finding prefix PROD. Use as the product lens in a full panel review; prd-reviewer is the lighter single-agent version. |
 
 ### Architecture, engineering, and code
 
 | Agent | Model | Purpose |
 |---|---|---|
+| [engineering-panel](agents/engineering-panel.md) | opus | Runs a full engineering review of a TDD, design, or code change by launching the engineering reviewers in parallel and consolidating findings into one ledger. Use before build starts and before merging large changes. |
 | [principal-architect](agents/principal-architect.md) | opus | Reviews Technical Design Documents (TDDs) for scalability, system boundaries, data modeling, and operational risks. Use proactively when reviewing architecture or TDD files. |
-| [cto-reviewer](agents/cto-reviewer.md) | opus | Reviews a PRD or TDD from a CTO point of view, covering feasibility, build versus buy, team and delivery risk, and engineering fit with the business. Finding prefix ENG. Use alongside principal-architect for a business-aware engineering view. |
 | [api-contract-reviewer](agents/api-contract-reviewer.md) | sonnet | Reviews API designs and contracts for consistency, versioning, and backward compatibility. Use when a design or PR adds or changes endpoints, events, or schemas. |
 | [database-reviewer](agents/database-reviewer.md) | opus | Reviews data models, schemas, queries, and migrations for correctness, performance, and operability. Use proactively when a design or PR touches the database. |
 | [sre-reviewer](agents/sre-reviewer.md) | opus | Reviews designs and services for operational readiness, covering uptime, monitoring, incident response, and scaling. Use proactively on TDDs and before launches. |
@@ -34,20 +33,6 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [test-strategist](agents/test-strategist.md) | sonnet | Designs test plans and reviews test coverage against requirements. Use when a TDD is approved or when a PR's tests look thin. |
 | [tech-debt-auditor](agents/tech-debt-auditor.md) | opus | Audits a codebase or technology stack for technical debt, maintainability, and modernization priorities. Use for client technology audits and refactor planning. |
 | [tdd-security-reviewer](agents/tdd-security-reviewer.md) | opus | Reviews TDDs, PRDs, and code for security and compliance risk, including regulated environments such as financial services. Use proactively on any design touching auth, PII, payments, or third-party data. |
-| [engineering-panel](agents/engineering-panel.md) | opus | Runs a full engineering review of a TDD, design, or code change by launching the engineering reviewers in parallel and consolidating findings into one ledger. Use before build starts and before merging large changes. |
-
-### Executive and business lenses
-
-| Agent | Model | Purpose |
-|---|---|---|
-| [ceo-reviewer](agents/ceo-reviewer.md) | opus | Reviews a PRD, proposal, or plan from a CEO point of view, covering the one-page story, strategy, focus, and whether it is worth doing. Finding prefix LEAD. Use before showing anything to executives or investors. |
-| [cfo-reviewer](agents/cfo-reviewer.md) | opus | Reviews a PRD, TDD, or proposal from a CFO and finance point of view, covering revenue model, unit economics, cost floor, and budget. Finding prefix FIN. Use when pricing a build or sizing infrastructure cost. |
-| [cro-reviewer](agents/cro-reviewer.md) | opus | Reviews a PRD, proposal, or product from a Chief Revenue Officer and growth point of view, covering acquisition, activation, retention, and sales motion. Finding prefix GRO. Use when judging whether a product can actually get customers. |
-| [business-reviewer](agents/business-reviewer.md) | opus | Reviews a PRD or proposal for business model, market, positioning, supply, and commercial terms. Finding prefix BIZ. Use before committing to build or pricing a product. |
-| [cx-reviewer](agents/cx-reviewer.md) | opus | Reviews a PRD, TDD, or product for customer experience, covering journeys, onboarding, empty states, notifications, and support. Finding prefix CX. Use on any user-facing design. |
-| [risk-reviewer](agents/risk-reviewer.md) | opus | Reviews a PRD or TDD for legal, privacy, safety, trust, and key-person risk. Finding prefix RISK. Not legal advice; flags items for counsel. Use before launch and before any feature that makes a safety or compliance claim. |
-| [devils-advocate](agents/devils-advocate.md) | opus | Stress-tests any plan, decision, or idea by finding the strongest reasons it could fail. Use when a plan or decision is shared and before committing. |
-| [leadership-panel](agents/leadership-panel.md) | opus | Runs a full adversarial review of a PRD or TDD by launching every role reviewer in parallel and consolidating the findings into a ledger. Use for a major document before it goes to a client or into build. |
 
 ### Consulting
 
@@ -55,13 +40,23 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 |---|---|---|
 | [estimator-scoper](agents/estimator-scoper.md) | opus | Scopes and estimates software engagements from a PRD or brief, with ranges, assumptions, and risks. Use when pricing client work or proposals. |
 | [proposal-reviewer](agents/proposal-reviewer.md) | opus | Reviews consulting proposals, statements of work, and client-facing documents for clarity, value, and risk. Use before sending any proposal. |
+| [devils-advocate](agents/devils-advocate.md) | opus | Stress-tests any plan, decision, or idea by finding the strongest reasons it could fail. Use when a plan or decision is shared and before committing. |
 
-### Live events (venue booking)
+### Live events (venue booking) role reviewers
 
 | Agent | Model | Purpose |
 |---|---|---|
-| [venue-owner-reviewer](agents/venue-owner-reviewer.md) | opus | Reviews a PRD, TDD, or product from the point of view of a venue owner or operations lead who runs shows day to day. Finding prefix OPS. Use on any product touching venues, events, or on-site operations. |
-| [artist-reviewer](agents/artist-reviewer.md) | opus | Reviews a PRD, TDD, or product from the point of view of a touring artist, band member, or artist representative. Finding prefix ART. Use on any product the performing side will touch. |
+| [leadership-panel](agents/leadership-panel.md) | opus | Runs a full adversarial review of a live-events PRD or TDD by launching every role reviewer in parallel and consolidating the findings into a ledger. Use for a major document before it goes to a client or into build. |
+| [product-reviewer](agents/product-reviewer.md) | opus | Adversarial Product reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Product perspective. |
+| [engineering-reviewer](agents/engineering-reviewer.md) | opus | Adversarial Engineering reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Engineering perspective. |
+| [venue-operations-reviewer](agents/venue-operations-reviewer.md) | opus | Adversarial Venue Operations reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Venue Operations perspective. |
+| [customer-experience-reviewer](agents/customer-experience-reviewer.md) | opus | Adversarial Customer Experience reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Customer Experience perspective. |
+| [business-reviewer](agents/business-reviewer.md) | opus | Adversarial Business reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Business perspective. |
+| [finance-reviewer](agents/finance-reviewer.md) | opus | Adversarial Finance reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Finance perspective. |
+| [risk-reviewer](agents/risk-reviewer.md) | opus | Adversarial Risk reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Risk perspective. |
+| [growth-reviewer](agents/growth-reviewer.md) | opus | Adversarial Growth reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Growth perspective. |
+| [leadership-reviewer](agents/leadership-reviewer.md) | opus | Adversarial Leadership reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Leadership perspective. |
+| [artist-reviewer](agents/artist-reviewer.md) | opus | Adversarial Artist reviewer for live-events PRDs and supporting design docs. Use when reviewing a PRD, TDD or design document from the Artist perspective. |
 
 ### Fintech
 
@@ -96,16 +91,6 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [operational-risk-reviewer](agents/operational-risk-reviewer.md) | opus | Reviews designs and plans for operational risk, covering vendor dependency, resilience, change management, fraud, and incident response in financial services. Finding prefix OPR. Use before launch and during vendor selection. |
 | [financial-controls-reviewer](agents/financial-controls-reviewer.md) | opus | Reviews systems and processes for financial reporting controls, covering reconciliations, segregation of duties, audit trail, and revenue recognition. Finding prefix FCTL. Use on billing, ledger, close, or reporting systems. |
 
-### Contracting and trades
-
-| Agent | Model | Purpose |
-|---|---|---|
-| [hvac-contractor-reviewer](agents/hvac-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from an HVAC business owner's view, covering load calculations, equipment selection, refrigerant rules, permits, and seasonal operations. Finding prefix HVAC. Use on anything an HVAC company would use. |
-| [plumbing-contractor-reviewer](agents/plumbing-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from a plumbing business owner's view, covering code, permits, emergency dispatch, and job costing. Finding prefix PLMB. Use on anything a plumbing company would use. |
-| [electrical-contractor-reviewer](agents/electrical-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from an electrical contractor's view, covering NEC adoption, permits, load calculations, and safety documentation. Finding prefix ELEC. Use on anything an electrical company would use. |
-| [roofing-contractor-reviewer](agents/roofing-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from a roofing contractor's view, covering measurement, storm-surge sales, insurance claims work, and crew scheduling. Finding prefix ROOF. Use on anything a roofing company would use. |
-| [general-contractor-reviewer](agents/general-contractor-reviewer.md) | opus | Reviews field-service and construction software PRDs from a general contractor's view, covering licensing, bonding, contracts, change orders, liens, and subcontractor management. Finding prefix GC. Use on estimating, project, or billing tools for residential or light commercial work. |
-
 ### Pharmaceutical
 
 | Agent | Model | Purpose |
@@ -117,6 +102,16 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [pharma-regulatory-affairs-reviewer](agents/pharma-regulatory-affairs-reviewer.md) | opus | Reviews pharma software and processes for regulatory submission, labeling, and post-approval commitment tracking. Finding prefix RA. Use on regulatory information management and submission tooling. |
 | [pharma-commercial-compliance-reviewer](agents/pharma-commercial-compliance-reviewer.md) | opus | Reviews pharma commercial software and programs for promotional compliance, healthcare professional interactions, transparency reporting, and patient support program risk. Finding prefix PCC. Use on CRM, marketing, field, and patient program tools. |
 | [pharma-supply-chain-reviewer](agents/pharma-supply-chain-reviewer.md) | opus | Reviews pharma supply chain software for serialization, cold chain, controlled substances, and distribution compliance. Finding prefix PSC. Use on warehouse, distribution, and track-and-trace systems. |
+
+### Contracting and trades (software for contractor businesses)
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [hvac-contractor-reviewer](agents/hvac-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from an HVAC business owner's view, covering load calculations, equipment selection, refrigerant rules, permits, and seasonal operations. Finding prefix HVAC. Use on anything an HVAC company would use. |
+| [plumbing-contractor-reviewer](agents/plumbing-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from a plumbing business owner's view, covering code, permits, emergency dispatch, and job costing. Finding prefix PLMB. Use on anything a plumbing company would use. |
+| [electrical-contractor-reviewer](agents/electrical-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from an electrical contractor's view, covering NEC adoption, permits, load calculations, and safety documentation. Finding prefix ELEC. Use on anything an electrical company would use. |
+| [roofing-contractor-reviewer](agents/roofing-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from a roofing contractor's view, covering measurement, storm-surge sales, insurance claims work, and crew scheduling. Finding prefix ROOF. Use on anything a roofing company would use. |
+| [general-contractor-reviewer](agents/general-contractor-reviewer.md) | opus | Reviews field-service and construction software PRDs from a general contractor's view, covering licensing, bonding, contracts, change orders, liens, and subcontractor management. Finding prefix GC. Use on estimating, project, or billing tools for residential or light commercial work. |
 
 ### AI
 
