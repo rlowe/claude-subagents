@@ -38,4 +38,11 @@ h="$tmp/hometest"; CLAUDE_HOME="$h" bash "$tmp/user/install.sh" >/dev/null
 cmd=$(python3 -c "import json;print(json.load(open('$h/settings.json'))['hooks']['SessionStart'][0]['hooks'][0]['command'])")
 bash -c "$cmd"
 [ -e "$h/agents/zz-autoupdate-probe.md" ] || { echo "hook did not pull and install"; cat "$h/claude-subagents-update.log"; exit 1; }
-echo "install ok: $ia agents, $ic commands, auto-update verified"
+# Diverged clone: a local commit plus a new upstream commit must merge forward, keeping both.
+echo "local note" > "$tmp/user/LOCAL.txt"; g "$tmp/user" add -A; g "$tmp/user" commit -qm local
+sed 's/^name: .*/name: zz-autoupdate-probe2/' "$root/agents/cui-handling-policy-reviewer.md" > "$tmp/dev/agents/zz-autoupdate-probe2.md"
+g "$tmp/dev" add -A; g "$tmp/dev" commit -qm probe2; g "$tmp/dev" push -q origin HEAD
+GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@e.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@e.com bash -c "$cmd"
+[ -e "$h/agents/zz-autoupdate-probe2.md" ] && [ -e "$tmp/user/LOCAL.txt" ] || { echo "diverged clone not merged forward"; cat "$h/claude-subagents-update.log"; exit 1; }
+[ -z "$(git -C "$tmp/user" status --porcelain)" ] || { echo "dirty after merge"; exit 1; }
+echo "install ok: $ia agents, $ic commands, auto-update verified, including a diverged clone"

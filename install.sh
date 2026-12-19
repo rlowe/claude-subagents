@@ -39,7 +39,7 @@ fi
 say "Installed $(ls "$repo"/agents/*.md | wc -l | tr -d ' ') agents and $(ls "$repo"/commands/*.md | wc -l | tr -d ' ') commands into $dest"
 say "Restart Claude Code or run /agents to load them."
 
-# Auto-update: a Claude Code SessionStart hook pulls this repo (fast-forward only) and re-runs this installer,
+# Auto-update: a Claude Code SessionStart hook pulls this repo (merging forward, never resetting) and re-runs this installer,
 # so new agents and commands appear without a manual git pull. Skip with --no-hook or CLAUDE_SUBAGENTS_AUTOUPDATE=0.
 if [ "$hook" = 1 ]; then
   if command -v python3 >/dev/null 2>&1; then
@@ -48,7 +48,7 @@ import json, os, shutil, sys
 repo, dest = os.environ["REPO"], os.environ["DEST"]
 path = os.path.join(dest, "settings.json")
 marker = "claude-subagents-autoupdate"
-cmd = ("( cd '%s' && git pull --ff-only -q && CLAUDE_HOME='%s' bash '%s/install.sh' --quiet --no-hook ) "
+cmd = ("( cd '%s' && { git pull --no-rebase --no-edit --autostash -q || { git merge --abort 2>/dev/null; false; }; } && CLAUDE_HOME='%s' bash '%s/install.sh' --quiet --no-hook ) "
        "> '%s/claude-subagents-update.log' 2>&1 || true  # %s") % (repo, dest, repo, dest, marker)
 try:
     data = json.load(open(path)) if os.path.exists(path) and os.path.getsize(path) else {}
