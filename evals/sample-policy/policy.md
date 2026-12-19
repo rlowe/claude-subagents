@@ -1,0 +1,37 @@
+# Data Classification and Retention Policy
+
+Sample policy for testing the reviewers. It is deliberately flawed, and the company is fictional.
+
+Version 1.0. Effective immediately.
+
+## 1. Purpose
+
+This policy sets out how the company classifies and keeps data. It is owned by the business.
+
+## 2. Scope
+
+This policy applies to all employees and contractors. Vendors are expected to follow it.
+
+## 3. Classification
+
+Data owners classify data as Public, Internal, Confidential, or Restricted. Appropriate safeguards must be applied to each class. Handling rules for Restricted data are set by Security.
+
+## 4. Retention
+
+Customer records are retained for as long as needed. Application logs are deleted after 30 days. As required by law, financial records are kept for 10 years.
+
+## 5. Audit logs
+
+All logs are kept for 7 years to support audits.
+
+## 6. Disposal
+
+Data is deleted from production systems when retention ends.
+
+## 7. Exceptions
+
+Exceptions may be granted by management.
+
+## 8. Compliance
+
+Compliance with this policy will be monitored.

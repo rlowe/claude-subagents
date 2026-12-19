@@ -271,7 +271,14 @@ For policies tied to GLBA, DORA, NIS2, GDPR, SOC 2, or ISO 27001. Run by `/polic
 | `/insurtech-panel` | Underwriting, claims, insurance regulatory, plus model risk and AI governance when they apply |
 | `/leadership-panel` | All ten live-events role reviewers |
 | `/pharma-panel` | GxP validation, plus trial, PV, GMP, regulatory affairs, commercial, and supply chain reviewers when they apply |
+| `/policy-eval` | Not a panel: tests the policy reviewers by running a read-only review of the flawed sample policy and scoring how many planted flaws they catch (see Tests) |
 | `/policy-panel` | Policy structure, framework mapping, audit readiness, plus the topic reviewers that apply (classification and retention, AI risk and use, post-quantum, key management, access, incident response, continuity, vendors, privacy, SDLC, vulnerability, logging, cloud, people) and the sector, regional, and audit-framework reviewers (HIPAA, PCI DSS, NIST 800-171, CMMC, GLBA, DORA, NIS2, GDPR, SOC 2, ISO 27001) |
+
+## Tests
+
+- `python3 -m unittest discover -s tests` runs fixture tests for the linter (one broken fixture per rule), the installer (every option and path), and the eval scorer. With `coverage` installed, `bash scripts/test.sh` also enforces 100% line and branch coverage of `scripts/lint.py` and `evals/score.py`. The shell scripts (`install.sh` and the hooks) are covered by scenario tests, not line coverage.
+- `bash scripts/test-install.sh` is the end-to-end install test (auto-update hook, a diverged clone, git hooks). CI runs everything on every push.
+- `/policy-eval [model=sonnet]` tests review quality. It reviews `evals/sample-policy/policy.md`, a fictional policy with 12 planted flaws listed in `evals/sample-policy/expected.json`, then runs `python3 evals/score.py <findings>` to print each flaw as FOUND or MISSED, the recall, and any invented statute or article citation. It makes model calls, so it is manual and not part of CI. Do not loosen `expected.json` to make a miss pass.
 
 ## Conventions
 
@@ -281,7 +288,7 @@ For policies tied to GLBA, DORA, NIS2, GDPR, SOC 2, or ISO 27001. Run by `/polic
 - Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
-- Keep this README in sync whenever an agent or panel is added, changed, or removed. `install.sh` enables the git hooks in `.githooks/`: `pre-commit` runs `python3 scripts/lint.py` (and a shell syntax check) and `pre-push` runs `bash scripts/test-install.sh`; bypass once with `--no-verify`. Install PyYAML (`pip install pyyaml`) for full YAML checks; without it the lint uses a basic parser. Both scripts check frontmatter, unique finding prefixes, agent names used by commands, README sync, and a clean install. A GitHub Action runs both on every push.
+- Keep this README in sync whenever an agent or panel is added, changed, or removed. `install.sh` enables the git hooks in `.githooks/`: `pre-commit` runs `python3 scripts/lint.py` (and a shell syntax check) and `pre-push` runs `bash scripts/test.sh` (unit tests, coverage gate, install test); bypass once with `--no-verify`. Install PyYAML (`pip install pyyaml`) for full YAML checks; without it the lint uses a basic parser. Both scripts check frontmatter, unique finding prefixes, agent names used by commands, README sync, and a clean install. A GitHub Action runs both on every push.
 
 ## Naming
 

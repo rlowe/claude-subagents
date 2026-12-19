@@ -10,6 +10,6 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pyyaml
+      - run: pip install pyyaml coverage
       - run: python scripts/lint.py
-      - run: bash scripts/test-install.sh
+      - run: bash scripts/test.sh

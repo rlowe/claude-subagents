@@ -1,0 +1,7 @@
+[run]
+branch = True
+source = scripts, evals
+omit = tests/*
+[report]
+include = scripts/lint.py, evals/score.py
+show_missing = True

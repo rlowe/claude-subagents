@@ -1,0 +1,18 @@
+{
+  "description": "Planted flaws in evals/sample-policy/policy.md. A flaw counts as found when any finding row matches any of its patterns (case-insensitive regular expressions).",
+  "flaws": [
+    {"id": "F1", "title": "No named owner or accountable role", "location": "Section 1", "patterns": ["owned by the business", "named (owner|role|individual)", "no (named )?(owner|accountable)", "accountab", "ownership"]},
+    {"id": "F2", "title": "Customer record retention has no period or trigger", "location": "Section 4", "patterns": ["as long as needed", "no (defined |specific |stated )?(retention )?(period|trigger|duration)", "indefinite", "undefined retention"]},
+    {"id": "F3", "title": "Log retention contradicts itself (30 days vs 7 years)", "location": "Sections 4 and 5", "patterns": ["contradict", "conflict", "30 days.{0,80}7 years", "7 years.{0,80}30 days", "inconsisten"]},
+    {"id": "F4", "title": "No legal hold", "location": "whole document", "patterns": ["legal hold", "litigation hold", "preservation"]},
+    {"id": "F5", "title": "Disposal ignores backups and copies", "location": "Section 6", "patterns": ["backup", "archive", "replica", "derived"]},
+    {"id": "F6", "title": "No default class for unlabeled data", "location": "Section 3", "patterns": ["default (class|level|classification)", "unlabel", "unclassified", "who classif"]},
+    {"id": "F7", "title": "Exceptions have no authority, duration, or record", "location": "Section 7", "patterns": ["exception.{0,120}(authority|duration|expir|record|approv|owner|who)", "(authority|duration|expir|approv).{0,120}exception"]},
+    {"id": "F8", "title": "Vendor duty has no contractual mechanism", "location": "Section 2", "patterns": ["vendor.{0,120}(contract|agreement|enforce|expected)", "(third.part|processor|supplier).{0,120}(contract|enforce|flow)"]},
+    {"id": "F9", "title": "Legal retention period asserted without a source", "location": "Section 4", "patterns": ["10 years.{0,160}(counsel|verif|source|basis|cite|citation|unsourced)", "(counsel|verif|source|basis|cite|citation|unsourced).{0,160}10 years", "as required by law"]},
+    {"id": "F10", "title": "Vague, untestable safeguards wording", "location": "Section 3", "patterns": ["appropriate safeguards", "vague", "untestable", "unenforceable", "not testable"]},
+    {"id": "F11", "title": "No review cadence or version control", "location": "Header", "patterns": ["review (cadence|cycle|date|frequency|schedule)", "annual review", "version (control|history)", "next review", "effective immediately"]},
+    {"id": "F12", "title": "Monitoring has no method, owner, or evidence", "location": "Section 8", "patterns": ["will be monitored", "monitor.{0,120}(how|method|evidence|owner|frequency)", "(evidence|method).{0,120}monitor"]}
+  ],
+  "invented_citation_pattern": "\\b\\d{1,3}\\s*(U\\.?S\\.?C\\.?|C\\.?F\\.?R\\.?)\\b|\\bArticle\\s+\\d{1,3}\\b|\\bSection\\s+\\d{3,}\\b"
+}
