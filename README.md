@@ -281,7 +281,7 @@ For policies tied to GLBA, DORA, NIS2, GDPR, SOC 2, or ISO 27001. Run by `/polic
 - Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
-- Keep this README in sync whenever an agent or panel is added, changed, or removed. Run `python3 scripts/lint.py` (needs PyYAML) and `bash scripts/test-install.sh` before committing; they check frontmatter, unique finding prefixes, agent names used by commands, README sync, and a clean install. A GitHub Action runs both on every push.
+- Keep this README in sync whenever an agent or panel is added, changed, or removed. `install.sh` enables the git hooks in `.githooks/`: `pre-commit` runs `python3 scripts/lint.py` (and a shell syntax check) and `pre-push` runs `bash scripts/test-install.sh`; bypass once with `--no-verify`. Install PyYAML (`pip install pyyaml`) for full YAML checks; without it the lint uses a basic parser. Both scripts check frontmatter, unique finding prefixes, agent names used by commands, README sync, and a clean install. A GitHub Action runs both on every push.
 
 ## Naming
 

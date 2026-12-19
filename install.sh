@@ -39,6 +39,9 @@ fi
 say "Installed $(ls "$repo"/agents/*.md | wc -l | tr -d ' ') agents and $(ls "$repo"/commands/*.md | wc -l | tr -d ' ') commands into $dest"
 say "Restart Claude Code or run /agents to load them."
 
+# Enable the repo's git hooks (lint before commit, install test before push) for anyone who commits here.
+if [ -d "$repo/.git" ] && [ -d "$repo/.githooks" ]; then git -C "$repo" config core.hooksPath .githooks || true; fi
+
 # Auto-update: a Claude Code SessionStart hook pulls this repo (merging forward, never resetting) and re-runs this installer,
 # so new agents and commands appear without a manual git pull. Skip with --no-hook or CLAUDE_SUBAGENTS_AUTOUPDATE=0.
 if [ "$hook" = 1 ]; then

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Lint the claude-subagents repo. Exit 1 on any error. Needs PyYAML."""
 import glob, os, re, sys, collections
-import yaml
+try:
+    import yaml
+except ImportError:  # basic fallback so the commit hook works without PyYAML
+    yaml = None
+    print("warning: PyYAML not installed, using a basic frontmatter parser (pip install pyyaml for full checks)")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errors, warnings = [], []
@@ -14,6 +18,15 @@ def frontmatter(path):
     parts = s.split("---")
     if not s.startswith("---") or len(parts) < 3:
         err(f"{path}: missing frontmatter"); return None, s
+    if yaml is None:
+        fm = {}
+        for line in parts[1].strip().splitlines():
+            m = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$", line)
+            if not m: err(f"{path}: frontmatter line is not 'key: value': {line[:60]}"); continue
+            v = m.group(2).strip()
+            if v[:1] not in "\"'" and ": " in v: err(f"{path}: '{m.group(1)}' contains ': ' (breaks YAML)")
+            fm[m.group(1)] = v.strip("\"'")
+        return fm, "---".join(parts[2:])
     try:
         return yaml.safe_load(parts[1]), "---".join(parts[2:])
     except yaml.YAMLError as e:

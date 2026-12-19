@@ -45,4 +45,12 @@ g "$tmp/dev" add -A; g "$tmp/dev" commit -qm probe2; g "$tmp/dev" push -q origin
 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@e.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@e.com bash -c "$cmd"
 [ -e "$h/agents/zz-autoupdate-probe2.md" ] && [ -e "$tmp/user/LOCAL.txt" ] || { echo "diverged clone not merged forward"; cat "$h/claude-subagents-update.log"; exit 1; }
 [ -z "$(git -C "$tmp/user" status --porcelain)" ] || { echo "dirty after merge"; exit 1; }
-echo "install ok: $ia agents, $ic commands, auto-update verified, including a diverged clone"
+# Git hooks: enabled by the installer, block a bad commit, allow a good one.
+[ "$(git -C "$tmp/user" config core.hooksPath)" = ".githooks" ] || { echo "hooksPath not set by installer"; exit 1; }
+cp "$tmp/user/agents/zz-autoupdate-probe.md" "$tmp/user/agents/zz-bad.md"   # name does not match filename
+git -C "$tmp/user" add -A
+if g "$tmp/user" commit -qm bad >/dev/null 2>&1; then echo "pre-commit allowed a bad agent"; exit 1; fi
+git -C "$tmp/user" reset -q; rm "$tmp/user/agents/zz-bad.md"
+echo "x" > "$tmp/user/note.txt"; git -C "$tmp/user" add -A
+g "$tmp/user" commit -qm good >/dev/null 2>&1 || { echo "pre-commit blocked a good commit"; exit 1; }
+echo "install ok: $ia agents, $ic commands, auto-update verified, including a diverged clone, git hooks enforced"

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs the install test (committed state) before every push. Bypass in an emergency with: git push --no-verify
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+bash "$root/scripts/test-install.sh" || { echo "pre-push: install test failed; fix it, or bypass once with git push --no-verify" >&2; exit 1; }

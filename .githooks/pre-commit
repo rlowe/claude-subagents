@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Lints agents, commands, and README before every commit. Bypass in an emergency with: git commit --no-verify
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+fail=0
+for f in "$root"/install.sh "$root"/scripts/*.sh "$root"/.githooks/*; do
+  [ -f "$f" ] || continue
+  head -1 "$f" | grep -q '^#!.*\(bash\|sh\)' && { bash -n "$f" || { echo "pre-commit: syntax error in $f" >&2; fail=1; }; }
+done
+python3 "$root/scripts/lint.py" || fail=1
+[ "$fail" = 0 ] || { echo "pre-commit: fix the errors above, or bypass once with git commit --no-verify" >&2; exit 1; }
