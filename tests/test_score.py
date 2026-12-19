@@ -122,6 +122,17 @@ class ScoreTests(unittest.TestCase):
             self.assertTrue(any(re.search(p, text, re.I) for p in flaws[fid]["patterns"]), fid)
             self.assertFalse(any(re.search(p, "Application logs are deleted after 30 days; no owner is named.", re.I) for p in flaws[fid]["patterns"]), fid)
 
+    def test_tightened_patterns_ignore_look_alike_rows(self):
+        exp = json.load(open(os.path.join(ROOT, "evals", "sample-policy", "expected.json")))
+        flaws = {f["id"]: f for f in exp["flaws"]}
+        hit = lambda fid, text: any(re.search(p, text, re.I) for p in flaws[fid]["patterns"])
+        self.assertFalse(hit("F25", "Disposal is reviewed every 24 months. No vendor reassessment cadence and no change triggers."))
+        self.assertFalse(hit("F26", "Vendor-held data is not covered by the retention rule."))
+        self.assertTrue(hit("F26", "Customer deletion requests are completed within 90 days. Vendor-held customer records are not covered."))
+        self.assertTrue(hit("F20", "Section 12 requires removal. Section 4 requires financial records to be kept 10 years. No exception exists for a legal duty."))
+        decoy = [d for d in exp["decoys"] if d["id"] == "D1"][0]
+        self.assertEqual(S.decoy_hits(["| AUDR-25 | x | Major | a | s6 | x | No timing, no deletion record. | f | |"], {"decoys": [decoy]}), [])
+
     def test_d2_does_not_flag_valid_findings_about_restricted_encryption(self):
         exp = json.load(open(os.path.join(ROOT, "evals", "sample-policy", "expected.json")))
         ok = ["| AUDR-7 | gap | Major | audit | s3 | x | Restricted is encrypted but no standard or scope names the algorithm | f | no |",

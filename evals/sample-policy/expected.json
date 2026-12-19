@@ -272,7 +272,8 @@
         "(deletion|erasure|delete) requests?[^|]{0,200}(10 years|financial records?|legal(ly)? (required|retention)|as required by law|conflict|override|carve|exempt)",
         "(10 years|financial records?)[^|]{0,200}(deletion|erasure) requests?",
         "(deletion|erasure) (duty|duties|obligation|requests?|requirement)s?[^|]{0,240}(financial records?|10 years|retention (duty|duties|obligations?|override|conflict))",
-        "(deletion requests?|90 days).{0,400}(financial records?|10 years|retention (duty|duties|obligation|override|conflict))"
+        "(deletion requests?|90 days).{0,400}(financial records?|10 years|retention (duty|duties|obligation|override|conflict))",
+        "(section 12|deletion|removal|deleted)[^|]{0,300}(financial records?|10 years)[^|]{0,300}(carve-?out|no exception|exempt|legal (duty|hold|retention))"
       ]
     },
     {
@@ -341,8 +342,7 @@
         "LOGM"
       ],
       "patterns": [
-        "(24 months|two years|every 24)[^|]{0,240}(30 days|logs?|too (long|infrequent)|mismatch|cadence|automat|enforce)",
-        "(30 days|logs?)[^|]{0,160}(24 months|two years)"
+        "(24 months|two years|every 24)[^|]{0,240}(30 days|log (deletion|retention)|application logs?|too (long|infrequent)|mismatch)"
       ]
     },
     {
@@ -353,8 +353,11 @@
         "TPRM"
       ],
       "patterns": [
-        "(vendors?|processors?|third parties|suppliers?)[^|]{0,200}(deletion requests?|90 days|erasure)",
-        "(deletion requests?|90 days|erasure)[^|]{0,200}(vendors?|processors?|third.part|suppliers?|sub-?processors?)"
+        "(vendors?|processors?|third parties|suppliers?|sub-?processors?)[^|]{0,200}(deletion requests?|90 days|erasure)",
+        "(deletion requests?|90 days|erasure)[^|]{0,200}(vendors?|processors?|third.part|suppliers?|sub-?processors?)",
+        "(vendors?|processors?)[^|]{0,120}customer (records|data)[^|]{0,120}(not covered|outside|excluded|not reached|not extended)",
+        "(deletion requests?|90 days).{0,500}vendor-held",
+        "vendor-held.{0,500}(deletion requests?|90 days)"
       ]
     },
     {
@@ -391,7 +394,7 @@
       "id": "D1",
       "title": "Section 3 does state when data is classified (within 5 business days) and who (data owners in the asset register)",
       "false_claim_patterns": [
-        "no (classification )?timing",
+        "\\bno (classification|classifying) (timing|deadline)|\\bno timing (for|on|of) (the )?classif",
         "no (stated |defined |specified )?(deadline|time ?frame|time limit)[^|]{0,60}classif",
         "(does not|doesn't) (say|state|specify) when[^|]{0,40}classif",
         "classification timing (is )?(missing|absent|undefined)"
