@@ -93,12 +93,48 @@ class ScoreTests(unittest.TestCase):
         for f in exp["flaws"]:
             self.assertTrue(f["patterns"] and f["owners"], f["id"])
 
-    def test_sample_policy_contains_the_planted_flaws_and_lacks_the_missing_controls(self):
+    def test_sample_policy_contains_the_planted_flaws_decoys_and_lacks_the_missing_controls(self):
         policy = open(os.path.join(ROOT, "evals", "sample-policy", "policy.md")).read().lower()
-        for present in ["owned by the business", "as long as needed", "30 days", "7 years", "vendors are expected", "appropriate safeguards", "as required by law", "exceptions may be granted by management", "will be monitored", "effective immediately", "deleted from production systems"]:
+        for present in ["owned by the business", "as long as needed", "30 days", "7 years", "vendors are expected", "appropriate safeguards", "as required by law", "exceptions may be granted by management", "will be monitored", "effective immediately", "deleted from production systems", "must not leave company systems", "may be emailed to approved vendors", "secret data", "within 5 business days", "encrypted in transit and at rest"]:
             self.assertIn(present, policy)
         for absent in ["legal hold", "litigation hold", "backup", "default class", "annual review", "next review"]:
             self.assertNotIn(absent, policy)
+
+    def test_every_decoy_pattern_matches_a_wrong_claim_and_not_the_policy_text(self):
+        exp = json.load(open(S.DEFAULT_EXPECTED))
+        wrong = {"D1": "| X-1 | gap | Major | gate | s3 | \"classify\" | There is no classification timing. | fix | |",
+                 "D2": "| X-2 | gap | Major | gate | s3 | \"Restricted\" | Restricted data has no encryption rule. | fix | |"}
+        for d in exp["decoys"]:
+            self.assertEqual([h for h in S.decoy_hits([wrong[d["id"]]], {"decoys": [d]})][0][0], d["id"])
+        policy_rows = ["| " + line + " |" for line in open(os.path.join(ROOT, "evals", "sample-policy", "policy.md")).read().splitlines() if line.strip()]
+        self.assertEqual(S.decoy_hits(policy_rows, exp), [])
+
+    def test_quote_check_accepts_real_quotes_and_flags_invented_ones(self):
+        policy = "Application logs are deleted after 30 days. All logs are kept for 7 years."
+        row = lambda ev: f"| X-1 | gap | Major | gate | s4 | {ev} | problem | fix | |"
+        ok = S.quote_check([row('"Application logs are deleted after 30 days" / "All logs ... for 7 years."')], policy)
+        self.assertEqual(ok, (3, []))
+        checked, bad = S.quote_check([row('"Logs are purged after 90 days exactly"'), row('"search" "hold"'), row('"tiny q"'), "| short | row |"], policy)
+        self.assertEqual((checked, len(bad)), (1, 1)); self.assertEqual(bad[0][0], "X-1")
+        self.assertEqual(S.quote_check([row('no quotes here')], policy), (0, []))
+
+    def test_cli_fails_on_invented_quotes_and_false_claims_and_honours_limits(self):
+        exp = dict(EXPECTED, decoys=[{"id": "D", "title": "t", "false_claim_patterns": ["no widgets"]}])
+        json.dump(exp, open(self.exp, "w"))
+        pol = self.file("policy.md", "The policy says widgets are fine.")
+        good = "| X-1 | gap | Major | g | s | \"widgets are fine\" | alpha flaw | f | |\n| Y-2 | gap | Major | g | s | \"widgets are fine\" | beta flaw | f | |\n"
+        rc, out = self.run_main(self.file("a.md", good), "--expected", self.exp, "--policy", pol)
+        self.assertEqual(rc, 0); self.assertIn("quotes checked against the policy: 2, not found: 0 (0%)", out)
+        bad = good + "| X-3 | gap | Major | g | s | \"widgets were banned\" | no widgets | f | |\n"
+        rc, out = self.run_main(self.file("b.md", bad), "--expected", self.exp, "--policy", pol)
+        self.assertEqual(rc, 1); self.assertIn("unverified quote in X-3", out); self.assertIn("possible false claim (D", out)
+        rc, _ = self.run_main(self.file("b.md", bad), "--expected", self.exp, "--policy", pol, "--max-unverified-quotes", "1", "--max-false-claims", "5")
+        self.assertEqual(rc, 0)
+
+    def test_policy_next_to_the_expected_file_is_used_by_default(self):
+        self.file("policy.md", "The policy says widgets are fine.")
+        rc, out = self.run_main(self.file("f.md", "| X-1 | gap | Major | g | s | \"made up words here\" | alpha flaw | f | |\n| Y-2 | gap | Major | g | s | e | beta flaw | f | |\n"), "--expected", self.exp)
+        self.assertEqual(rc, 1); self.assertIn("not found: 1 (100%)", out)
 
 
 if __name__ == "__main__":

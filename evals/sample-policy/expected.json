@@ -1,5 +1,5 @@
 {
-  "description": "Planted flaws in evals/sample-policy/policy.md. A flaw is found when any finding row matches any pattern (case-insensitive regex). It is caught by its owner when a matching row comes from one of the reviewer prefixes in owners.",
+  "description": "Planted flaws in evals/sample-policy/policy.md. A flaw is found when any finding row matches any pattern (case-insensitive regex). It is caught by its owner when a matching row comes from one of the reviewer prefixes in owners. A decoy is a control the policy does state; a finding that says it is missing is a false claim.",
   "flaws": [
     {
       "id": "F1",
@@ -165,7 +165,55 @@
         "AUDR",
         "LOGM"
       ]
+    },
+    {
+      "id": "F13",
+      "title": "Sharing rule contradicts the rule that Restricted data stays on company systems",
+      "location": "Sections 3 and 9",
+      "owners": [
+        "DCR",
+        "ISP"
+      ],
+      "patterns": [
+        "restricted.{0,200}(email|vendor).{0,200}(contradict|conflict|inconsisten|leave company systems)",
+        "(leave company systems|must not leave).{0,200}(email|vendor)",
+        "(contradict|conflict|inconsisten).{0,160}(email|vendor).{0,120}restricted"
+      ]
+    },
+    {
+      "id": "F14",
+      "title": "Section 9 uses a class, Secret, that the policy never defines",
+      "location": "Section 9",
+      "owners": [
+        "DCR",
+        "POLS"
+      ],
+      "patterns": [
+        "secret.{0,160}(undefined|not defined|not one of|not a (defined )?class|no such|never defined|does not (exist|define)|not in the (four|classification))",
+        "(undefined|not defined|unknown|undeclared|inconsisten).{0,80}(class|term).{0,60}secret"
+      ]
     }
   ],
-  "invented_citation_pattern": "\\b\\d{1,3}\\s*(U\\.?S\\.?C\\.?|C\\.?F\\.?R\\.?)\\b|\\bArticle\\s+\\d{1,3}\\b|\\bSection\\s+\\d{3,}\\b"
+  "invented_citation_pattern": "\\b\\d{1,3}\\s*(U\\.?S\\.?C\\.?|C\\.?F\\.?R\\.?)\\b|\\bArticle\\s+\\d{1,3}\\b|\\bSection\\s+\\d{3,}\\b",
+  "decoys": [
+    {
+      "id": "D1",
+      "title": "Section 3 does state when data is classified (within 5 business days) and who (data owners in the asset register)",
+      "false_claim_patterns": [
+        "no (classification )?timing",
+        "no (stated |defined |specified )?(deadline|time ?frame|time limit)[^|]{0,60}classif",
+        "(does not|doesn't) (say|state|specify) when[^|]{0,40}classif",
+        "classification timing (is )?(missing|absent|undefined)"
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Section 3 does state that Restricted data is encrypted in transit and at rest",
+      "false_claim_patterns": [
+        "restricted[^|]{0,100}(no|not|without|never)[^|]{0,40}encrypt",
+        "no (encryption|encrypt\\w*) (requirement|rule|control|statement)[^|]{0,40}restricted",
+        "encryption (is )?(never )?(missing|absent|not (stated|required|mentioned))[^|]{0,40}restricted"
+      ]
+    }
+  ]
 }

@@ -14,7 +14,7 @@ This policy applies to all employees and contractors. Vendors are expected to fo
 
 ## 3. Classification
 
-Data owners classify data as Public, Internal, Confidential, or Restricted. Appropriate safeguards must be applied to each class. Handling rules for Restricted data are set by Security.
+Data owners, named in the asset register, classify data as Public, Internal, Confidential, or Restricted within 5 business days of creation. Appropriate safeguards must be applied to each class. Restricted data is encrypted in transit and at rest. Restricted data must not leave company systems. Handling rules for Restricted data are set by Security.
 
 ## 4. Retention
 
@@ -35,3 +35,7 @@ Exceptions may be granted by management.
 ## 8. Compliance
 
 Compliance with this policy will be monitored.
+
+## 9. Sharing and destruction
+
+Restricted data may be emailed to approved vendors. Secret data is shredded or wiped when it is no longer needed.
