@@ -34,6 +34,7 @@ ln -s "$(pwd)/agents/"*.md ~/.claude/agents/
 | [test-strategist](agents/test-strategist.md) | sonnet | Designs test plans and reviews test coverage against requirements. Use when a TDD is approved or when a PR's tests look thin. |
 | [tech-debt-auditor](agents/tech-debt-auditor.md) | opus | Audits a codebase or technology stack for technical debt, maintainability, and modernization priorities. Use for client technology audits and refactor planning. |
 | [tdd-security-reviewer](agents/tdd-security-reviewer.md) | opus | Reviews TDDs, PRDs, and code for security and compliance risk, including regulated environments such as financial services. Use proactively on any design touching auth, PII, payments, or third-party data. |
+| [engineering-panel](agents/engineering-panel.md) | opus | Runs a full engineering review of a TDD, design, or code change by launching the engineering reviewers in parallel and consolidating findings into one ledger. Use before build starts and before merging large changes. |
 
 ### Executive and business lenses
 
