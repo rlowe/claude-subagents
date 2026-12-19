@@ -9,7 +9,7 @@ git clone https://github.com/rlowe/claude-subagents.git ~/Development/claude-sub
 ~/Development/claude-subagents/install.sh
 ```
 
-`install.sh` is safe to re-run. It symlinks every agent and command into `~/.claude`, removes links to files that were deleted from the repo, and adds one block to `~/.claude/CLAUDE.md`: when you ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, Claude runs the full `/review-cycle` (Haiku, Sonnet, Opus) and edits the documents without asking. Say `dryrun` to get one read-only pass instead. Re-run `install.sh` after pulling new agents. Restart Claude Code, or run `/agents`, to load them.
+`install.sh` is safe to re-run. It symlinks every agent and command into `~/.claude`, removes links to files that were deleted from the repo, and adds one block to `~/.claude/CLAUDE.md`: when you ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, Claude runs the full `/review-cycle` (Haiku, Sonnet, Opus) and edits the documents without asking. Say `dryrun` to run the same cycle with no edits to any document. Re-run `install.sh` after pulling new agents. Restart Claude Code, or run `/agents`, to load them.
 
 To scope the install to one project instead, link `agents/` and `commands/` into that project's `.claude/` folder yourself.
 
