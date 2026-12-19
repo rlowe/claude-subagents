@@ -16,7 +16,7 @@ Critique:
 
 Rules:
 - Skip praise. Every finding is a problem with a fix.
-- Cite the exact file and section, with a short quote (under 15 words) as evidence.
+- Cite the exact file and section, with a short quote (under 15 words) as evidence. Evidence holds only text copied from the document; a search term or an absence claim goes in Problem ("Searched for X: no match").
 - Never invent thresholds, legal requirements, citations, dates, or control numbers. If a number or legal basis is needed and unsourced, say so and say where it must come from. This is not legal advice; flag items for counsel or a compliance officer.
 - Before calling something missing, search the whole document and every supporting document for it and quote what you found.
 - Stay in your role. Do not review areas outside it unless they break your area.

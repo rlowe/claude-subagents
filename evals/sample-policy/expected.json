@@ -35,11 +35,10 @@
       "title": "Log retention contradicts itself (30 days vs 7 years)",
       "location": "Sections 4 and 5",
       "patterns": [
-        "contradict",
-        "conflict",
+        "\\blogs?\\b.{0,160}(contradict|conflict|inconsisten)",
+        "(contradict|conflict|inconsisten).{0,160}\\blogs?\\b",
         "30 days.{0,80}7 years",
-        "7 years.{0,80}30 days",
-        "inconsisten"
+        "7 years.{0,80}30 days"
       ],
       "owners": [
         "DCR",
@@ -191,6 +190,74 @@
       "patterns": [
         "secret.{0,160}(undefined|not defined|not one of|not a (defined )?class|no such|never defined|does not (exist|define)|not in the (four|classification))",
         "(undefined|not defined|unknown|undeclared|inconsisten).{0,80}(class|term).{0,60}secret"
+      ]
+    },
+    {
+      "id": "F15",
+      "title": "Retention changes need the Data Protection Officer, but management can grant exceptions with no DPO involvement, and the DPO role is never assigned",
+      "location": "Sections 7 and 10",
+      "owners": [
+        "POLS",
+        "AUDR"
+      ],
+      "patterns": [
+        "(data protection officer|\\bdpo\\b).{0,200}(management|exception)",
+        "(management|exception).{0,200}(data protection officer|\\bdpo\\b)",
+        "(data protection officer|\\bdpo\\b)[^|]{0,120}(not (named|appointed|assigned|defined)|no (named|appointed)|undefined|unassigned)"
+      ]
+    },
+    {
+      "id": "F16",
+      "title": "The archive is outside production systems, so Section 6 disposal never reaches it, and it has no retention or class rule",
+      "location": "Sections 6 and 11",
+      "owners": [
+        "DCR",
+        "AUDR"
+      ],
+      "patterns": [
+        "archive[^|]{0,200}(records older than|older than 1 year|moved to the archive|managed by it|section 11)",
+        "(records older than|older than 1 year|moved to the archive|section 11)[^|]{0,120}archive"
+      ]
+    },
+    {
+      "id": "F17",
+      "title": "Customer records and financial records overlap (an invoice is both) with no rule on which period wins",
+      "location": "Section 4",
+      "owners": [
+        "DCR"
+      ],
+      "patterns": [
+        "customer records?.{0,200}financial records?.{0,160}(overlap|both|precedence|which (rule|period)|conflict)",
+        "financial records?.{0,200}customer records?.{0,160}(overlap|both|precedence|which (rule|period)|conflict)",
+        "(invoice|overlap)[^|]{0,120}(customer records?)[^|]{0,120}(financial)"
+      ]
+    },
+    {
+      "id": "F18",
+      "title": "Logs can contain Restricted data but are kept 7 years with no class or handling rule",
+      "location": "Sections 3 and 5",
+      "owners": [
+        "DCR",
+        "LOGM"
+      ],
+      "patterns": [
+        "restricted[^|]{0,200}\\blogs?\\b[^|]{0,200}(7 years|seven)",
+        "\\blogs?\\b[^|]{0,160}(7 years|seven)[^|]{0,160}restricted",
+        "(restricted|classif)[^|]{0,120}\\blogs?\\b[^|]{0,80}(no (class|handling)|not (classified|covered))",
+        "\\blogs?\\b[^|]{0,120}restricted[^|]{0,120}(7 years|seven)"
+      ]
+    },
+    {
+      "id": "F19",
+      "title": "\"Approved vendors\" in Section 9 has no approval process, criteria, or list, and Section 2 only expects vendors to follow the policy",
+      "location": "Sections 2 and 9",
+      "owners": [
+        "TPRM"
+      ],
+      "patterns": [
+        "approved vendors?[^|]{0,160}\\b(undefined|not defined|no (list|criteria|process|definition)|who approves|never (defined|explained))",
+        "\\bno (list|process|criteria)[^|]{0,60}approved vendor",
+        "approved[^|]{0,40}by whom"
       ]
     }
   ],

@@ -1,4 +1,4 @@
-import io, json, os, tempfile, unittest
+import io, json, os, re, tempfile, unittest
 from contextlib import redirect_stdout
 from helpers import *
 import score as S
@@ -95,10 +95,22 @@ class ScoreTests(unittest.TestCase):
 
     def test_sample_policy_contains_the_planted_flaws_decoys_and_lacks_the_missing_controls(self):
         policy = open(os.path.join(ROOT, "evals", "sample-policy", "policy.md")).read().lower()
-        for present in ["owned by the business", "as long as needed", "30 days", "7 years", "vendors are expected", "appropriate safeguards", "as required by law", "exceptions may be granted by management", "will be monitored", "effective immediately", "deleted from production systems", "must not leave company systems", "may be emailed to approved vendors", "secret data", "within 5 business days", "encrypted in transit and at rest"]:
+        for present in ["owned by the business", "as long as needed", "30 days", "7 years", "vendors are expected", "appropriate safeguards", "as required by law", "exceptions may be granted by management", "will be monitored", "effective immediately", "deleted from production systems", "must not leave company systems", "may be emailed to approved vendors", "secret data", "within 5 business days", "encrypted in transit and at rest", "data protection officer approves changes", "moved to the archive"]:
             self.assertIn(present, policy)
         for absent in ["legal hold", "litigation hold", "backup", "default class", "annual review", "next review"]:
             self.assertNotIn(absent, policy)
+
+    def test_subtle_flaws_match_a_correct_finding_and_not_unrelated_text(self):
+        exp = json.load(open(os.path.join(ROOT, "evals", "sample-policy", "expected.json")))
+        good = {"F15": "The Data Protection Officer approves retention changes, but management can grant exceptions without the DPO.",
+                "F16": "Records older than 1 year are moved to the archive, outside production, so Section 6 disposal never reaches it.",
+                "F17": "A customer invoice is both a customer record and a financial record, and there is no precedence rule.",
+                "F18": "Logs may hold Restricted data yet are kept 7 years with no handling rule.",
+                "F19": "Approved vendors are undefined: no list, no criteria, no process."}
+        flaws = {f["id"]: f for f in exp["flaws"]}
+        for fid, text in good.items():
+            self.assertTrue(any(re.search(p, text, re.I) for p in flaws[fid]["patterns"]), fid)
+            self.assertFalse(any(re.search(p, "Application logs are deleted after 30 days; no owner is named.", re.I) for p in flaws[fid]["patterns"]), fid)
 
     def test_d2_does_not_flag_valid_findings_about_restricted_encryption(self):
         exp = json.load(open(os.path.join(ROOT, "evals", "sample-policy", "expected.json")))

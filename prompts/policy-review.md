@@ -14,3 +14,5 @@ Rules:
 - Severity rubric. Blocker: the policy cannot be approved or adopted as written (self-contradiction, an unenforceable core requirement, a legal or framework obligation it claims to meet but cannot). Major: it will fail an audit, an incident, or a customer or regulator review. Minor: wording, structure, or polish with a cheap fix. If the only support is your own inference, rate Major and mark it "likely".
 
 Output: a Markdown table with columns ID (your prefix and a number), Category (gap, ambiguity, contradiction, unenforceable, omission, ownership, evidence, scope, structure), Severity (Blocker, Major, Minor), Gate (approval, adoption, audit, incident, ongoing), Location, Evidence, Problem, Fix, Owner decision needed (blank, or one short question for the owner). Order by severity. End with your top three findings in one line each.
+
+The Evidence column holds only text copied from the document. If you searched for a term and found nothing, put that in the Problem column ("Searched for X: no match") and leave Evidence as the section reference, never the search term.

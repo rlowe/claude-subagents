@@ -39,3 +39,11 @@ Compliance with this policy will be monitored.
 ## 9. Sharing and destruction
 
 Restricted data may be emailed to approved vendors. Secret data is shredded or wiped when it is no longer needed.
+
+## 10. Roles
+
+The Data Protection Officer approves changes to retention periods.
+
+## 11. Archive
+
+Records older than 1 year are moved to the archive, which IT manages.
