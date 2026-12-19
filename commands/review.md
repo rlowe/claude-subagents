@@ -51,4 +51,7 @@ Step 7. Apply changes (only with apply).
 Step 8. Offer to ask the open questions.
 When the review finishes and open owner questions remain, ask the user one short question: "There are N open questions. Do you want me to ask them one at a time now?" Offer yes and no. If ask=yes was given, skip the offer and start. If ask=no was given, skip the offer and do not ask. If the user says yes, ask the questions one at a time, most important first, each with options and your recommendation. After each answer, update the document and the questions file (mark it answered, apply the decision, and note it in the ledger as DECIDED) before asking the next. If the user says no, leave the questions in the questions file and stop. When run from /review-cycle, make this offer only after the final pass, not after each pass.
 
+Step 9. Read-only check (when apply was not set).
+Run git status in the target's repository. List every file that is modified or deleted. The only acceptable changes are new files under docs/reviews/. If any other file changed, say so first in the report, name the files, and show git diff --stat. Do not revert anything yourself. For a Google Doc target, re-read the doc and confirm its text is unchanged from the snapshot.
+
 Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer and, if apply was set, a list of documents changed.
