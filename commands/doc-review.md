@@ -1,6 +1,6 @@
 ---
 description: Reviews a PRD, TDD, design doc, PR, or codebase by choosing the relevant reviewers automatically, running them in parallel, consolidating findings into one ledger, and optionally applying changes to the document and its questions file. Use for any review request.
-argument-hint: "[path] [model=haiku|sonnet|opus] [dryrun] [report] [questions=path] [ask=yes|no] [focus text]"
+argument-hint: "[path] [model=haiku|sonnet|opus] [dryrun] [report] [reviewers=a,b,c] [questions=path] [ask=yes|no] [focus text]"
 ---
 You are the review coordinator. Arguments: $ARGUMENTS
 
@@ -9,6 +9,7 @@ Parse the arguments:
 - model=haiku|sonnet|opus (optional): run every selected reviewer on that model by passing it as the model override when launching each subagent. If absent, each agent uses its own pinned model.
 - dryrun (optional flag): a read-only review. Do not edit the target, the questions file, or any other reviewed document. Write only the ledger. If the user's message says dryrun, dry run, or read-only in any form, treat it as this flag. Without dryrun, always apply changes (see Step 7). Do not ask whether to edit. Editing is the default. If the argument apply appears, ignore it, since it is the default.
 - report (optional flag): the user wants a client-ready review of the document itself, not changes to it. It implies everything dryrun does: no edits to the target, the questions file, or any reviewed document, and a Step 9 check. It also builds the revision guide in Step 6b and skips the Step 8 offer, because owner decisions go in the guide. If the user's message says report, revision guide, team report, or a report for the team or client in any form, treat it as this flag. In a multi-pass run, only the final pass builds the guide. If the user names an existing report doc or says "update the report", update that doc in place instead of creating a new one.
+- reviewers=a,b,c (optional): run exactly these reviewer agents, in place of the automatic selection in Step 3. Use it for tests and repeatable runs. Check that each name is an installed agent and stop with the list of unknown names if any is not. Everything else (parallel launch, consolidation, ledger) is unchanged.
 - questions=path (optional): the outstanding-questions file for this document. If absent, look next to the target for a file named like QUESTIONS*.md or *questions*.md. If none exists and neither dryrun nor report is set, create docs/QUESTIONS.md next to the target (or add an Open questions section for a Google Doc target).
 - ask=yes|no (optional): whether to ask the owner the remaining open questions one at a time in this session. If absent, decide at the end of Step 7 as described there.
 - Anything else is a focus instruction. Pass it to every reviewer.
@@ -23,6 +24,7 @@ Step 2. Build the roster from the installed agents.
 List the agent files in ~/.claude/agents and in this project's .claude/agents, and read each file's name and description. Never rely on a remembered list, because agents get added.
 
 Step 3. Select reviewers.
+If reviewers= was given, use exactly that list, show it, and skip the rest of this step.
 - Select every reviewer whose description matches the target's document type, domain, or risk. Prefer specific domain reviewers over generic ones.
 - Document type: PRD gets prd-reviewer and product-level lenses. TDD gets principal-architect, security, SRE, database, API, and test reviewers as the design touches them. A PR or codebase gets adversarial-code-reviewer and, for audits, tech-debt-auditor. A policy, standard, or procedure gets policy-structure-reviewer, audit-readiness-reviewer, control-framework-mapping-reviewer when it names a framework, and the policy reviewers for each topic it covers (classification and retention, AI risk, AI acceptable use, post-quantum, key management, access, incident response, continuity, vendors, privacy, development, vulnerability, logging, cloud, people), plus the sector reviewers when the policy names them (HIPAA security, breach notification, business associates, PCI DSS, NIST 800-171, CMMC, CUI, security plans and POA&Ms, GLBA, DORA, NIS2, GDPR, SOC 2, ISO 27001); product and role lenses (leadership, finance, growth, artist) do not apply to policies.
 - Add every reviewer for a domain the target actually touches (fintech, healthtech, insurtech, pharma, financial risk, trades, live events, and so on). Add AI and automation reviewers only if the target has those features.
