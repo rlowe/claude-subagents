@@ -36,6 +36,18 @@ To make a plain request like "review this PRD" do the same thing, add this to `~
 When I ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, run the /review workflow in ~/.claude/commands/review.md on it without asking which reviewers to use.
 ```
 
+**Your staged workflow.** Write the PRD and its questions file in your main session. Then run the loop:
+
+```
+/review-cycle docs/PRD.md questions=docs/QUESTIONS.md
+```
+
+That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks the relevant reviewers, runs one subagent per reviewer on that model, fixes the PRD where the fix is clear, and adds a question to the questions file where it needs your decision. The next pass sees the changed document. It stops early if a pass finds no Blocker or Major Risk and adds no questions.
+
+To run a single pass by hand: `/review docs/PRD.md model=sonnet apply questions=docs/QUESTIONS.md`. Leave off `apply` for a read-only review.
+
+Your own review prompt (gap analysis, edge cases, and so on) goes in `prompts/review-prompt.md`. Every reviewer in `/review` and `/review-cycle` receives it. The model that writes the PRD (Fable) is whatever model your main session runs.
+
 **A fixed panel.** Run the matching slash command with the path to review:
 
 ```
@@ -189,6 +201,7 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 
 | Command | Runs |
 |---|---|
+| `/review-cycle` | Haiku, Sonnet, then Opus passes of `/review`, each applying changes and adding questions |
 | `/review` | Chosen automatically from all installed agents, based on the document |
 | `/ai-panel` | Evals, AI security, AI governance, agent and RAG reviewers, human-in-the-loop, automation ROI |
 | `/automation-panel` | Workflow, integration, automation ROI, and human-in-the-loop reviewers |

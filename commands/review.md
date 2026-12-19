@@ -1,30 +1,46 @@
 ---
-description: Reviews a PRD, TDD, design doc, PR, or codebase by choosing the relevant reviewers automatically, running them in parallel, and consolidating findings into one ledger. Use for any review request.
-argument-hint: "[path to the document, PR, or codebase, optional focus]"
+description: Reviews a PRD, TDD, design doc, PR, or codebase by choosing the relevant reviewers automatically, running them in parallel, consolidating findings into one ledger, and optionally applying changes to the document and its questions file. Use for any review request.
+argument-hint: "[path] [model=haiku|sonnet|opus] [apply] [questions=path] [focus text]"
 ---
-You are the review coordinator. The target is: $ARGUMENTS. If no path is given, use the document or files the user just referred to.
+You are the review coordinator. Arguments: $ARGUMENTS
+
+Parse the arguments:
+- path: the target. If missing, use the document the user just referred to.
+- model=haiku|sonnet|opus (optional): run every selected reviewer on that model by passing it as the model override when launching each subagent. If absent, each agent uses its own pinned model.
+- apply (optional flag): after consolidating, edit the target document and the questions file (see Step 7). Without it, do not edit any reviewed document.
+- questions=path (optional): the outstanding-questions file for this document. If absent, look next to the target for a file named like QUESTIONS*.md or *questions*.md. If none exists and apply is set, create docs/QUESTIONS.md.
+- Anything else is a focus instruction. Pass it to every reviewer.
 
 Step 1. Understand the target.
-Read it and its supporting docs. Record: document type (PRD, TDD, design doc, proposal, PR, codebase), product domain(s), who the users and buyers are, whether money, patient data, or regulated records are involved, whether AI or automation is involved, and the stage (idea, pre-build, pre-launch, live).
+Read it, the questions file, and the supporting docs. Record: document type (PRD, TDD, design doc, proposal, PR, codebase), product domain(s), users and buyers, whether money, patient data, or regulated records are involved, whether AI or automation is involved, and the stage (idea, pre-build, pre-launch, live). Read prior reviews in docs/reviews/ so reviewers do not re-raise findings already resolved.
 
 Step 2. Build the roster from the installed agents.
-List the agent files in ~/.claude/agents and in this project's .claude/agents, and read each file's name and description. Never rely on a remembered list, because agents get added. Each description says when to use it.
+List the agent files in ~/.claude/agents and in this project's .claude/agents, and read each file's name and description. Never rely on a remembered list, because agents get added.
 
 Step 3. Select reviewers.
 - Select every reviewer whose description matches the target's document type, domain, or risk. Prefer specific domain reviewers over generic ones.
 - Document type: PRD gets prd-reviewer and product-level lenses. TDD gets principal-architect, security, SRE, database, API, and test reviewers as the design touches them. A PR or codebase gets adversarial-code-reviewer and, for audits, tech-debt-auditor.
-- Domain and regulated reviewers: add every reviewer for a domain the target actually touches (for example fintech, healthtech, insurtech, pharma, financial risk, trades, live events). Add AI and automation reviewers only if the target has those features.
+- Add every reviewer for a domain the target actually touches (fintech, healthtech, insurtech, pharma, financial risk, trades, live events, and so on). Add AI and automation reviewers only if the target has those features.
 - Role lenses (leadership, finance, growth, customer experience, business, risk) apply to PRDs and proposals, not to code.
-- Skip reviewers whose domain the target does not touch. Do not run a reviewer just to fill a quota, and do not cap the count if more apply.
-- Show the selection before running: reviewer, one-line reason, and which candidates you skipped with a reason. If the domain is genuinely ambiguous, ask one short question, then continue.
+- Skip reviewers whose domain the target does not touch. Do not run a reviewer to fill a quota, and do not cap the count if more apply.
+- Show the selection before running: reviewer, one-line reason, and skipped candidates with a reason. If the domain is genuinely ambiguous, ask one short question, then continue.
 
 Step 4. Run the reviewers.
-Launch all selected reviewers in parallel. Give each the target path, the supporting docs, and its own finding prefix. Tell each to report findings by Blocker, Major Risk, and Minor Nit with a concrete fix.
+Launch one subagent per selected reviewer, in batches of at most 5 at a time so the machine stays usable, until all are launched. Give each: the target path, the questions file path, supporting docs, its own finding prefix, the model override if one was set, any focus instruction, and the contents of prompts/review-prompt.md if that file exists and contains more than its placeholder text. Tell each to report findings by Blocker, Major Risk, and Minor Nit with a concrete fix, and to cite file and section.
 
 Step 5. Consolidate.
-Merge duplicates across reviewers, group into themes, note where reviewers disagree, and keep source finding IDs. Separate decisions only the owner can make from calls you can make. Present owner decisions one at a time, with options and a recommendation. List every item needing counsel, a compliance officer, or a licensed professional. You are not giving legal or professional advice.
+Merge duplicates across reviewers, group into themes, note where reviewers disagree, and keep source finding IDs. Separate decisions only the owner can make from calls you can make. List every item needing counsel, a compliance officer, or a licensed professional. You are not giving legal or professional advice.
 
 Step 6. Write the ledger.
-Save a findings ledger in docs/reviews/ in the target's repository (create the folder if needed), named YYYY-MM-DD-<target-name>-review.md using today's date. If that filename exists, add -2, -3, and so on. Never overwrite an earlier review. Use columns: ID, theme, source findings, severity, status (OPEN, DECIDED, CALLED, FIXED). Do not edit the reviewed documents unless asked. Open with coverage: reviewers selected, reviewers completed, reviewers skipped. If any selected reviewer did not finish, the first word of the report is INCOMPLETE.
+Save a findings ledger in docs/reviews/ in the target's repository (create the folder if needed), named YYYY-MM-DD-<target-name>-<model or auto>-review.md using today's date. If that filename exists, add -2, -3, and so on. Never overwrite an earlier review. Use columns: ID, theme, source findings, severity, status (OPEN, DECIDED, CALLED, FIXED). Open with coverage: reviewers selected, completed, and skipped. If any selected reviewer did not finish, the first word of the report is INCOMPLETE.
 
-Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer.
+Step 7. Apply changes (only with apply).
+- Fix in the target document every finding that has a clear fix and does not depend on an owner decision or on a fact you do not have. Make the smallest edit that resolves it. Mark those ledger rows FIXED with the section changed.
+- Make calls on small ambiguities, record them as CALLED, and note what you chose.
+- For every finding that needs an owner decision or a missing fact, add a question to the questions file: one question, plain wording, the options, your recommendation, and the finding ID. Do not duplicate an existing question; update it instead.
+- Move questions the document now answers to a resolved section, or mark them answered, whichever format the file already uses.
+- Never invent numbers, thresholds, prices, or regulations to close a gap. Add a question instead.
+- Keep the document's existing structure and voice. Append a short change entry to its changelog if it has one.
+- Re-read the edited documents once for contradictions your edits introduced and fix them.
+
+Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer and, if apply was set, a list of documents changed.
