@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Lint the claude-subagents repo. Exit 1 on any error. Needs PyYAML."""
+import glob, os, re, sys, collections
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+errors, warnings = [], []
+err = lambda m: errors.append(m)
+warn = lambda m: warnings.append(m)
+rd = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read()
+
+def frontmatter(path):
+    s = rd(path)
+    parts = s.split("---")
+    if not s.startswith("---") or len(parts) < 3:
+        err(f"{path}: missing frontmatter"); return None, s
+    try:
+        return yaml.safe_load(parts[1]), "---".join(parts[2:])
+    except yaml.YAMLError as e:
+        err(f"{path}: invalid YAML frontmatter ({str(e).splitlines()[0]})"); return None, s
+
+VALID_MODELS = {"opus", "sonnet", "haiku", "inherit"}
+VALID_TOOLS = {"Read", "Grep", "Glob", "Write", "Edit", "Bash", "WebFetch", "WebSearch", "Task", "TodoWrite"}
+
+agents = {}
+prefixes = collections.defaultdict(list)
+for f in sorted(glob.glob(os.path.join(ROOT, "agents", "*.md"))):
+    rel = os.path.relpath(f, ROOT); stem = os.path.basename(f)[:-3]
+    fm, body = frontmatter(rel)
+    if fm is None: continue
+    for k in ("name", "description", "tools", "model"):
+        if k not in fm: err(f"{rel}: missing '{k}'")
+    if fm.get("name") != stem: err(f"{rel}: name '{fm.get('name')}' does not match filename")
+    if fm.get("model") not in VALID_MODELS: err(f"{rel}: model '{fm.get('model')}' not one of {sorted(VALID_MODELS)}")
+    tools = [t.strip() for t in str(fm.get("tools", "")).split(",") if t.strip()]
+    bad = [t for t in tools if t not in VALID_TOOLS]
+    if bad: err(f"{rel}: unknown tools {bad}")
+    d = str(fm.get("description", ""))
+    if ": " in d: err(f"{rel}: description contains ': ' (breaks YAML)")
+    if len(d) > 600: warn(f"{rel}: description is {len(d)} chars; routing reads every description")
+    m = re.search(r"Finding prefix ([A-Z0-9]+)", d)
+    if m: prefixes[m.group(1)].append(stem)
+    if len(body.strip()) < 200: err(f"{rel}: body is too short to be a useful prompt")
+    if "—" in rd(rel): warn(f"{rel}: contains an em dash")
+    agents[stem] = fm
+for p, names in prefixes.items():
+    if len(names) > 1: err(f"finding prefix {p} used by {names}")
+
+commands = {}
+for f in sorted(glob.glob(os.path.join(ROOT, "commands", "*.md"))):
+    rel = os.path.relpath(f, ROOT); stem = os.path.basename(f)[:-3]
+    fm, body = frontmatter(rel)
+    if fm is None: continue
+    if not fm.get("description"): err(f"{rel}: missing description")
+    commands[stem] = fm
+
+# Commands must only name agents and prompts that exist.
+NOT_AGENTS = {"per-reviewer"}
+ROLE = re.compile(r"\b([a-z][a-z0-9]*(?:-[a-z0-9]+)*-(?:reviewer|auditor|architect|strategist|scoper|advocate))\b")
+for f in sorted(glob.glob(os.path.join(ROOT, "commands", "*.md"))):
+    rel = os.path.relpath(f, ROOT); s = rd(rel)
+    for n in sorted(set(ROLE.findall(s))):
+        if n not in agents and n not in NOT_AGENTS: err(f"{rel}: references agent '{n}' that does not exist")
+for rel in ["commands/" + os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "commands", "*.md"))] + ["README.md"]:
+    for pr in set(re.findall(r"prompts/[A-Za-z0-9_./-]+\.md", rd(rel))):
+        if not os.path.exists(os.path.join(ROOT, pr)): err(f"{rel}: references missing file {pr}")
+
+# README stays in sync.
+readme = rd("README.md")
+linked = set(re.findall(r"\(agents/([a-z0-9-]+)\.md\)", readme))
+for a in sorted(set(agents) - linked): err(f"README.md: agent '{a}' is not listed")
+for a in sorted(linked - set(agents)): err(f"README.md: lists agent '{a}' that does not exist")
+m = re.search(r"(\d+) Claude Code subagents and (\d+) slash-command panels", readme)
+if not m: err("README.md: intro count sentence not found")
+else:
+    panels = len(commands) - 2
+    if int(m.group(1)) != len(agents): err(f"README.md: says {m.group(1)} agents, repo has {len(agents)}")
+    if int(m.group(2)) != panels: err(f"README.md: says {m.group(2)} panels, repo has {panels}")
+for c in sorted(commands):
+    if f"`/{c}" not in readme: err(f"README.md: command /{c} is not documented")
+for c in sorted(set(re.findall(r"^\| `/([a-z0-9-]+)`", readme, re.M)) - set(commands)):
+    err(f"README.md: documents command /{c} that does not exist")
+
+for w in warnings: print("warning:", w)
+for e in errors: print("error:", e)
+print(f"{len(agents)} agents, {len(commands)} commands, {len(errors)} errors, {len(warnings)} warnings")
+sys.exit(1 if errors else 0)

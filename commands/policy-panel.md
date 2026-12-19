@@ -13,6 +13,9 @@ You coordinate a full policy review. Steps:
    - People and vendors: third-party-risk-policy-reviewer (TPRM), security-awareness-hr-policy-reviewer (HRSEC)
    - Health data: hipaa-security-policy-reviewer (HIPSEC), hipaa-breach-notification-policy-reviewer (HIPBR), business-associate-management-reviewer (BAM), hipaa-privacy-reviewer (HIPAA) when the policy touches PHI
    - Card payments: pci-dss-policy-reviewer (PCIP) when the organization stores, processes, or transmits card data
+   - Financial services: glba-safeguards-policy-reviewer (GLBA) for US lenders, advisers, insurers, and fintechs; dora-ict-risk-policy-reviewer (DORA) for EU financial entities
+   - Regional cyber and privacy law: nis2-cybersecurity-policy-reviewer (NIS2) and gdpr-privacy-program-reviewer (GDPR) when the organization has EU or UK operations or data subjects
+   - Audit and certification: soc2-readiness-reviewer (SOC2) before a SOC 2 audit, iso27001-isms-reviewer (ISMS) before an ISO 27001 certification
    - Federal contracts: nist-800-171-policy-reviewer (N171), cmmc-assessment-readiness-reviewer (CMMC), cui-handling-policy-reviewer (CUI), ssp-poam-reviewer (SSP) when the organization handles CUI or has a federal security clause
    Drop reviewers whose topic the policy does not touch and list which you dropped and why.
 3. Consolidate raw findings into themes. For each theme list source finding IDs, severity (Blocker, Major, Minor), and a proposed fix. Merge duplicates across reviewers and note where reviewers disagree, including contradictions between this policy and others in the set.

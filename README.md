@@ -1,6 +1,6 @@
 # claude-subagents
 
-86 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
+92 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
 
 ## Install
 
@@ -210,6 +210,19 @@ For policies and security plans tied to HIPAA, PCI DSS, NIST SP 800-171, or CMMC
 | [cui-handling-policy-reviewer](agents/cui-handling-policy-reviewer.md) | opus | Reviews controlled unclassified information handling policies for identification, marking, access, storage, transmission, and disposal. Finding prefix CUI. Use on policies for organizations that receive or create CUI. |
 | [ssp-poam-reviewer](agents/ssp-poam-reviewer.md) | opus | Reviews system security plans and plans of action and milestones for accuracy, completeness, and traceability to real systems. Finding prefix SSP. Use on security plans and remediation trackers for federal, CMMC, or customer audits. |
 
+### Financial services, regional law, and audit frameworks
+
+For policies tied to GLBA, DORA, NIS2, GDPR, SOC 2, or ISO 27001. Run by `/policy-panel` when the policy touches them, or picked by `/doc-review`. They never state deadlines, thresholds, or article numbers from memory.
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [glba-safeguards-policy-reviewer](agents/glba-safeguards-policy-reviewer.md) | opus | Reviews financial institution information security and privacy policies against GLBA and FTC Safeguards Rule style program requirements. Finding prefix GLBA. Use on written security programs and privacy notices for lenders, advisers, insurers, and fintechs. |
+| [soc2-readiness-reviewer](agents/soc2-readiness-reviewer.md) | opus | Reviews policies and control descriptions for SOC 2 readiness against the trust services criteria, covering scope, control design, and evidence. Finding prefix SOC2. Use before a SOC 2 readiness review, Type I, or Type II audit. |
+| [iso27001-isms-reviewer](agents/iso27001-isms-reviewer.md) | opus | Reviews an information security management system and its policies against ISO/IEC 27001 for scope, risk treatment, statement of applicability, and management review. Finding prefix ISMS. Use before an ISO 27001 certification or surveillance audit. |
+| [dora-ict-risk-policy-reviewer](agents/dora-ict-risk-policy-reviewer.md) | opus | Reviews ICT risk management, incident, resilience testing, and third-party policies of EU financial entities against DORA. Finding prefix DORA. Use on policies for EU banks, insurers, investment firms, payment institutions, and their ICT providers. |
+| [nis2-cybersecurity-policy-reviewer](agents/nis2-cybersecurity-policy-reviewer.md) | opus | Reviews cybersecurity risk-management measures and reporting procedures of EU essential and important entities against NIS2 style obligations. Finding prefix NIS2. Use on security policies for organizations that may fall under NIS2 national laws. |
+| [gdpr-privacy-program-reviewer](agents/gdpr-privacy-program-reviewer.md) | opus | Reviews privacy programs and policies for GDPR and UK data protection style obligations, covering lawful basis, records, rights, transfers, and processors. Finding prefix GDPR. Use on privacy policies, records of processing, and data protection programs with EU or UK data subjects. |
+
 ### Contracting and trades (software for contractor businesses)
 
 | Agent | Model | Purpose |
@@ -258,7 +271,7 @@ For policies and security plans tied to HIPAA, PCI DSS, NIST SP 800-171, or CMMC
 | `/insurtech-panel` | Underwriting, claims, insurance regulatory, plus model risk and AI governance when they apply |
 | `/leadership-panel` | All ten live-events role reviewers |
 | `/pharma-panel` | GxP validation, plus trial, PV, GMP, regulatory affairs, commercial, and supply chain reviewers when they apply |
-| `/policy-panel` | Policy structure, framework mapping, audit readiness, plus the topic reviewers that apply (classification and retention, AI risk and use, post-quantum, key management, access, incident response, continuity, vendors, privacy, SDLC, vulnerability, logging, cloud, people) and the sector reviewers for HIPAA, PCI DSS, NIST 800-171, and CMMC |
+| `/policy-panel` | Policy structure, framework mapping, audit readiness, plus the topic reviewers that apply (classification and retention, AI risk and use, post-quantum, key management, access, incident response, continuity, vendors, privacy, SDLC, vulnerability, logging, cloud, people) and the sector, regional, and audit-framework reviewers (HIPAA, PCI DSS, NIST 800-171, CMMC, GLBA, DORA, NIS2, GDPR, SOC 2, ISO 27001) |
 
 ## Conventions
 
@@ -268,7 +281,7 @@ For policies and security plans tied to HIPAA, PCI DSS, NIST SP 800-171, or CMMC
 - Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
-- Keep this README in sync whenever an agent or panel is added, changed, or removed.
+- Keep this README in sync whenever an agent or panel is added, changed, or removed. Run `python3 scripts/lint.py` (needs PyYAML) and `bash scripts/test-install.sh` before committing; they check frontmatter, unique finding prefixes, agent names used by commands, README sync, and a clean install. A GitHub Action runs both on every push.
 
 ## Naming
 
