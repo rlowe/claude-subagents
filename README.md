@@ -46,7 +46,9 @@ That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks t
 
 To run a single pass by hand: `/review docs/PRD.md model=sonnet apply questions=docs/QUESTIONS.md`. Leave off `apply` for a read-only review.
 
-Your own review prompt (gap analysis, edge cases, and so on) goes in `prompts/review-prompt.md`. Every reviewer in `/review` and `/review-cycle` receives it. The model that writes the PRD (Fable) is whatever model your main session runs.
+**Google Docs.** The target and the questions file can be Google Doc URLs. The coordinator reads them through the Google Docs connector (it must be connected in Claude Code), saves a markdown snapshot for the reviewers, and with `apply` makes small in-place edits to the doc. The ledger is saved to `docs/reviews/` in the current repository.
+
+**Review prompts.** `/review` sends each reviewer the prompt that fits the document: `prompts/prd-review.md` for PRDs and product documents, `prompts/architecture-review.md` for TDDs, designs, and codebases. Edit those files to change what every reviewer is told. Your original prompts are kept verbatim in `prompts/examples/`. Pass your own prompt text in the arguments to override for one run.
 
 **A fixed panel.** Run the matching slash command with the path to review:
 

@@ -4,7 +4,7 @@ argument-hint: "[path] [questions=path] [passes=haiku,sonnet,opus] [focus text]"
 ---
 Run the /review workflow (commands/review.md) on the target in sequence. Arguments: $ARGUMENTS
 
-1. Parse path, questions=path, focus text, and passes (default haiku,sonnet,opus, in that order).
+1. Parse path (a local file or a Google Doc URL), questions=path, focus text, and passes (default haiku,sonnet,opus, in that order).
 2. For each pass in order, run /review with: the path, model=<pass model>, apply, the questions file, and the focus text. Each pass must see the document as changed by the previous pass, and the previous pass's ledger in docs/reviews/.
 3. Between passes, do not stop to ask. After each pass, print one line: pass model, reviewers run, findings by severity, fixed count, new questions added.
 4. In later passes, tell reviewers to look for what earlier passes missed and for problems introduced by earlier edits, and not to re-raise resolved findings.

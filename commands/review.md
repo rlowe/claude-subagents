@@ -5,11 +5,14 @@ argument-hint: "[path] [model=haiku|sonnet|opus] [apply] [questions=path] [focus
 You are the review coordinator. Arguments: $ARGUMENTS
 
 Parse the arguments:
-- path: the target. If missing, use the document the user just referred to.
+- path: the target. It can be a local file, a folder, a PR, or a Google Doc URL. If missing, use the document the user just referred to.
 - model=haiku|sonnet|opus (optional): run every selected reviewer on that model by passing it as the model override when launching each subagent. If absent, each agent uses its own pinned model.
 - apply (optional flag): after consolidating, edit the target document and the questions file (see Step 7). Without it, do not edit any reviewed document.
 - questions=path (optional): the outstanding-questions file for this document. If absent, look next to the target for a file named like QUESTIONS*.md or *questions*.md. If none exists and apply is set, create docs/QUESTIONS.md.
 - Anything else is a focus instruction. Pass it to every reviewer.
+
+Step 0. Get a readable copy of the target.
+If the target or the questions file is a Google Doc (docs.google.com URL), use the Google Docs or Drive connector's read tools (find them with tool search if they are not already loaded) to fetch its full text, including tables and headings. Save it as a markdown snapshot at docs/reviews/.snapshots/<name>-<YYYY-MM-DD>-<pass>.md in the current repository. Reviewers read the snapshot, because they cannot open Google Docs. If no Google connector is available, stop and tell the user to connect Google Docs or export the document to markdown. Do not guess the content.
 
 Step 1. Understand the target.
 Read it, the questions file, and the supporting docs. Record: document type (PRD, TDD, design doc, proposal, PR, codebase), product domain(s), users and buyers, whether money, patient data, or regulated records are involved, whether AI or automation is involved, and the stage (idea, pre-build, pre-launch, live). Read prior reviews in docs/reviews/ so reviewers do not re-raise findings already resolved.
@@ -26,7 +29,7 @@ Step 3. Select reviewers.
 - Show the selection before running: reviewer, one-line reason, and skipped candidates with a reason. If the domain is genuinely ambiguous, ask one short question, then continue.
 
 Step 4. Run the reviewers.
-Launch one subagent per selected reviewer, in batches of at most 5 at a time so the machine stays usable, until all are launched. Give each: the target path, the questions file path, supporting docs, its own finding prefix, the model override if one was set, any focus instruction, and the contents of prompts/review-prompt.md if that file exists and contains more than its placeholder text. Tell each to report findings by Blocker, Major Risk, and Minor Nit with a concrete fix, and to cite file and section.
+Launch one subagent per selected reviewer, in batches of at most 5 at a time so the machine stays usable, until all are launched. Give each: the target path, the questions file path, supporting docs, its own finding prefix, the model override if one was set, any focus instruction, and the review prompt that fits the target: prompts/prd-review.md for a PRD, proposal, or other product document; prompts/architecture-review.md for a TDD, design doc, architecture, or codebase. Look for the prompts folder in this project, then in ~/Development/claude-subagents. If the user's arguments include their own prompt text, use it instead. If the prompt names severity labels (for example Critical, High, Medium, Low), reviewers and the ledger use those labels instead of Blocker, Major Risk, and Minor Nit; map the labels when merging findings from reviewers that used different ones. Tell each to follow that prompt's output format, give a concrete fix, and cite file and section.
 
 Step 5. Consolidate.
 Merge duplicates across reviewers, group into themes, note where reviewers disagree, and keep source finding IDs. Separate decisions only the owner can make from calls you can make. List every item needing counsel, a compliance officer, or a licensed professional. You are not giving legal or professional advice.
@@ -35,6 +38,7 @@ Step 6. Write the ledger.
 Save a findings ledger in docs/reviews/ in the target's repository (create the folder if needed), named YYYY-MM-DD-<target-name>-<model or auto>-review.md using today's date. If that filename exists, add -2, -3, and so on. Never overwrite an earlier review. Use columns: ID, theme, source findings, severity, status (OPEN, DECIDED, CALLED, FIXED). Open with coverage: reviewers selected, completed, and skipped. If any selected reviewer did not finish, the first word of the report is INCOMPLETE.
 
 Step 7. Apply changes (only with apply).
+- If the target is a Google Doc, edit it in place with the connector's update tools. Make small targeted edits, not a rewrite, so formatting, comments, and links survive. Re-read the doc after editing to confirm each change landed, then refresh the snapshot for the next pass. If the questions document is a Google Doc, update it the same way. If no questions document exists, add an "Open questions" section at the end of the target. Do not create a mirror copy of the document anywhere. The ledger is a new file and is not a mirror.
 - Fix in the target document every finding that has a clear fix and does not depend on an owner decision or on a fact you do not have. Make the smallest edit that resolves it. Mark those ledger rows FIXED with the section changed.
 - Make calls on small ambiguities, record them as CALLED, and note what you chose.
 - For every finding that needs an owner decision or a missing fact, add a question to the questions file: one question, plain wording, the options, your recommendation, and the finding ID. Do not duplicate an existing question; update it instead.
