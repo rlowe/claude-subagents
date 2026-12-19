@@ -23,7 +23,20 @@ Use the database-reviewer agent on docs/TDD.md
 
 You can also mention it directly, for example `@agent-sre-reviewer`, or run `/agents` to browse them.
 
-**A full panel.** Run the matching slash command with the path to review:
+**Automatic review (recommended).** Run `/review` with the path. It reads the document, picks the relevant reviewers from whatever is installed, shows its selection, runs them in parallel, and writes one findings ledger:
+
+```
+/review docs/PRD.md
+/review docs/TDD.md focus on data and security
+```
+
+To make a plain request like "review this PRD" do the same thing, add this to `~/.claude/CLAUDE.md`:
+
+```
+When I ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, run the /review workflow in ~/.claude/commands/review.md on it without asking which reviewers to use.
+```
+
+**A fixed panel.** Run the matching slash command with the path to review:
 
 ```
 /engineering-panel docs/TDD.md
@@ -33,7 +46,7 @@ You can also mention it directly, for example `@agent-sre-reviewer`, or run `/ag
 
 A panel reads the target, launches the matching reviewers in parallel, merges duplicates, separates owner decisions from calls it can make, and writes a findings ledger (ID, theme, source findings, severity, status).
 
-Panels are slash commands and not subagents because a subagent likely cannot launch other subagents, while the main session can.
+`/review` reads agent descriptions at run time, so a new agent file is picked up with no other change; write each description to say when the agent applies. Panels are fixed lists you can use to force a set. They are slash commands and not subagents because a subagent likely cannot launch other subagents, while the main session can.
 
 **Reading findings.** Each reviewer uses its own finding prefix (for example `OPS-3`, `HIPAA-2`). Severity is Blocker, Major Risk, or Minor Nit. Reviewers in regulated domains flag items for counsel and mark unverified rules as questions. They do not give legal advice.
 
@@ -170,10 +183,13 @@ Panels are slash commands and not subagents because a subagent likely cannot lau
 | [automation-roi-reviewer](agents/automation-roi-reviewer.md) | sonnet | Reviews automation and AI optimization proposals for real ROI, baseline measurement, and hidden maintenance cost. Finding prefix AROI. Use when pricing or justifying an automation project. |
 | [human-in-the-loop-reviewer](agents/human-in-the-loop-reviewer.md) | sonnet | Reviews automation and AI designs for human review points, approval design, escalation, and reviewer workload. Finding prefix HITL. Use when a system makes decisions that a person may need to check. |
 
-## Panels (slash commands in `commands/`)
+## Commands in `commands/`
+
+`/review` is the automatic router. The panels below are fixed sets.
 
 | Command | Runs |
 |---|---|
+| `/review` | Chosen automatically from all installed agents, based on the document |
 | `/ai-panel` | Evals, AI security, AI governance, agent and RAG reviewers, human-in-the-loop, automation ROI |
 | `/automation-panel` | Workflow, integration, automation ROI, and human-in-the-loop reviewers |
 | `/contracting-panel` | HVAC, plumbing, electrical, roofing, and general contractor reviewers, plus integration, CX, and payments |
