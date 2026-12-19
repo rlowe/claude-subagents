@@ -23,7 +23,7 @@ Use the database-reviewer agent on docs/TDD.md
 
 You can also mention it directly, for example `@agent-sre-reviewer`, or run `/agents` to browse them.
 
-**Automatic review (recommended).** Run `/review` with the path. It reads the document, picks the relevant reviewers from whatever is installed, shows its selection, runs them in parallel, and writes one findings ledger:
+**Automatic review (recommended).** Run `/review` with the path. It reads the document, picks the relevant reviewers from whatever is installed, shows its selection, runs them in parallel, and writes one findings ledger to `docs/reviews/YYYY-MM-DD-<target>-review.md` in the target's repo (earlier reviews are never overwritten):
 
 ```
 /review docs/PRD.md

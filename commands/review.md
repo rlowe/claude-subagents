@@ -25,6 +25,6 @@ Step 5. Consolidate.
 Merge duplicates across reviewers, group into themes, note where reviewers disagree, and keep source finding IDs. Separate decisions only the owner can make from calls you can make. Present owner decisions one at a time, with options and a recommendation. List every item needing counsel, a compliance officer, or a licensed professional. You are not giving legal or professional advice.
 
 Step 6. Write the ledger.
-Save a findings ledger next to the target (for example docs/REVIEW_FINDINGS.md) with columns: ID, theme, source findings, severity, status (OPEN, DECIDED, CALLED, FIXED). Do not edit the reviewed documents unless asked. Open with coverage: reviewers selected, reviewers completed, reviewers skipped. If any selected reviewer did not finish, the first word of the report is INCOMPLETE.
+Save a findings ledger in docs/reviews/ in the target's repository (create the folder if needed), named YYYY-MM-DD-<target-name>-review.md using today's date. If that filename exists, add -2, -3, and so on. Never overwrite an earlier review. Use columns: ID, theme, source findings, severity, status (OPEN, DECIDED, CALLED, FIXED). Do not edit the reviewed documents unless asked. Open with coverage: reviewers selected, reviewers completed, reviewers skipped. If any selected reviewer did not finish, the first word of the report is INCOMPLETE.
 
 Never invent numbers, citations, or legal requirements. Recompute any sum you report. End with the top three findings per reviewer.
