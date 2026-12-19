@@ -6,12 +6,14 @@
 
 ```
 git clone https://github.com/rlowe/claude-subagents.git ~/Development/claude-subagents
-mkdir -p ~/.claude/agents ~/.claude/commands
-ln -sf ~/Development/claude-subagents/agents/*.md ~/.claude/agents/
-ln -sf ~/Development/claude-subagents/commands/*.md ~/.claude/commands/
+~/Development/claude-subagents/install.sh
 ```
 
-To scope them to one project instead, link into that project's `.claude/agents` and `.claude/commands`. Restart Claude Code, or run `/agents`, to pick up new files.
+`install.sh` is safe to re-run. It symlinks every agent and command into `~/.claude`, removes links to files that were deleted from the repo, and adds one block to `~/.claude/CLAUDE.md`: when you ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, Claude runs the full `/review-cycle` (Haiku, Sonnet, Opus) and edits the documents without asking. Say `dryrun` to get one read-only pass instead. Re-run `install.sh` after pulling new agents. Restart Claude Code, or run `/agents`, to load them.
+
+To scope the install to one project instead, link `agents/` and `commands/` into that project's `.claude/` folder yourself.
+
+Edits are the default, so keep a way back: Google Docs keep version history, and local documents should be in git.
 
 ## Use
 
@@ -28,12 +30,6 @@ You can also mention it directly, for example `@agent-sre-reviewer`, or run `/ag
 ```
 /review docs/PRD.md
 /review docs/TDD.md focus on data and security
-```
-
-To make a plain request like "review this PRD" do the same thing, add this to `~/.claude/CLAUDE.md`:
-
-```
-When I ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, run the /review workflow in ~/.claude/commands/review.md on it without asking which reviewers to use.
 ```
 
 **Your staged workflow.** Write the PRD and its questions file in your main session. Then run the loop:
