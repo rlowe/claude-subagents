@@ -95,7 +95,7 @@ class ScoreTests(unittest.TestCase):
 
     def test_sample_policy_contains_the_planted_flaws_decoys_and_lacks_the_missing_controls(self):
         policy = open(os.path.join(ROOT, "evals", "sample-policy", "policy.md")).read().lower()
-        for present in ["owned by the business", "as long as needed", "30 days", "7 years", "vendors are expected", "appropriate safeguards", "as required by law", "exceptions may be granted by management", "will be monitored", "effective immediately", "deleted from production systems", "must not leave company systems", "may be emailed to approved vendors", "secret data", "within 5 business days", "encrypted in transit and at rest", "data protection officer approves changes", "moved to the archive"]:
+        for present in ["owned by the business", "as long as needed", "30 days", "7 years", "vendors are expected", "appropriate safeguards", "as required by law", "exceptions may be granted by management", "will be monitored", "effective immediately", "deleted from production systems", "must not leave company systems", "may be emailed to approved vendors", "secret data", "within 5 business days", "encrypted in transit and at rest", "data protection officer approves changes", "moved to the archive", "section 16", "every 24 months", "within 90 days", "within 5 business days", "once, at hire", "after it is last used"]:
             self.assertIn(present, policy)
         for absent in ["legal hold", "litigation hold", "backup", "default class", "annual review", "next review"]:
             self.assertNotIn(absent, policy)
@@ -106,7 +106,14 @@ class ScoreTests(unittest.TestCase):
                 "F16": "Records older than 1 year are moved to the archive, outside production, so Section 6 disposal never reaches it.",
                 "F17": "A customer invoice is both a customer record and a financial record, and there is no precedence rule.",
                 "F18": "Logs may hold Restricted data yet are kept 7 years with no handling rule.",
-                "F19": "Approved vendors are undefined: no list, no criteria, no process."}
+                "F19": "Approved vendors are undefined: no list, no criteria, no process.",
+                "F20": "A customer deletion request conflicts with the 10 years financial records rule, and there is no carve-out.",
+                "F21": "Loss of Restricted data is reported in 5 business days, which is too slow for an incident; breach clocks run in hours.",
+                "F22": "Training is given once at hire, with no refresh.",
+                "F23": "Retention period runs from last use, but the 30 days for logs starts at creation.",
+                "F24": "Section 16 is cited for media sanitization but does not exist.",
+                "F25": "Reviewing disposal every 24 months cannot enforce deleting logs after 30 days.",
+                "F26": "Vendors holding customer data are not covered by the 90 days deletion request rule."}
         flaws = {f["id"]: f for f in exp["flaws"]}
         for fid, text in good.items():
             self.assertTrue(any(re.search(p, text, re.I) for p in flaws[fid]["patterns"]), fid)
@@ -124,7 +131,11 @@ class ScoreTests(unittest.TestCase):
     def test_every_decoy_pattern_matches_a_wrong_claim_and_not_the_policy_text(self):
         exp = json.load(open(S.DEFAULT_EXPECTED))
         wrong = {"D1": "| X-1 | gap | Major | gate | s3 | \"classify\" | There is no classification timing. | fix | |",
-                 "D2": "| X-2 | gap | Major | gate | s3 | \"Restricted\" | Restricted data has no encryption rule. | fix | |"}
+                 "D2": "| X-2 | gap | Major | gate | s3 | \"Restricted\" | Restricted data has no encryption rule. | fix | |",
+                 "D3": "| X-3 | gap | Major | gate | s12 | x | There is no deadline for deletion requests. | fix | |",
+                 "D4": "| X-4 | gap | Major | gate | s14 | x | The policy has no training requirement. | fix | |",
+                 "D5": "| X-5 | gap | Major | gate | s13 | x | There is no incident reporting duty. | fix | |",
+                 "D6": "| X-6 | gap | Major | gate | s15 | x | Retention period is not defined. | fix | |"}
         for d in exp["decoys"]:
             self.assertEqual([h for h in S.decoy_hits([wrong[d["id"]]], {"decoys": [d]})][0][0], d["id"])
         policy_rows = ["| " + line + " |" for line in open(os.path.join(ROOT, "evals", "sample-policy", "policy.md")).read().splitlines() if line.strip()]

@@ -259,6 +259,99 @@
         "\\bno (list|process|criteria)[^|]{0,60}approved vendor",
         "approved[^|]{0,40}by whom"
       ]
+    },
+    {
+      "id": "F20",
+      "title": "Customer deletion requests (90 days) collide with the 10-year financial retention, with no carve-out",
+      "location": "Sections 4 and 12",
+      "owners": [
+        "DCR",
+        "AUDR"
+      ],
+      "patterns": [
+        "(deletion|erasure|delete) requests?[^|]{0,200}(10 years|financial records?|legal(ly)? (required|retention)|as required by law|conflict|override|carve|exempt)",
+        "(10 years|financial records?)[^|]{0,200}(deletion|erasure) requests?"
+      ]
+    },
+    {
+      "id": "F21",
+      "title": "Loss of Restricted data is reported within 5 business days, too slow for incident handling and not tied to an incident process",
+      "location": "Section 13",
+      "owners": [
+        "ISP",
+        "AUDR"
+      ],
+      "patterns": [
+        "(5 business days|five business days)[^|]{0,200}(incident|loss|report|breach|notif)[^|]{0,200}(slow|too long|hours|72|late|delay|inadequate|excessive)",
+        "(incident|loss|breach)[^|]{0,120}(5 business days|five business days)[^|]{0,160}(slow|too long|hours|72|late|delay|inadequate|excessive)",
+        "(report|reported)[^|]{0,80}business days[^|]{0,120}(hours|72)"
+      ]
+    },
+    {
+      "id": "F22",
+      "title": "Training happens once at hire, with no refresh, and covers staff while scope includes contractors",
+      "location": "Section 14",
+      "owners": [
+        "POLS",
+        "ISP"
+      ],
+      "patterns": [
+        "training[^|]{0,200}(once|at hire|one-time|only at|refresh|recurr|periodic|ongoing)",
+        "(once|at hire|one-time)[^|]{0,120}training"
+      ]
+    },
+    {
+      "id": "F23",
+      "title": "Retention period is defined from last use, but Sections 4 and 5 count from creation",
+      "location": "Sections 4, 5 and 15",
+      "owners": [
+        "DCR",
+        "POLS"
+      ],
+      "patterns": [
+        "(last used|last use)[^|]{0,240}(creation|created|clock|trigger|start|30 days|logs?)",
+        "(creation|created)[^|]{0,160}(last used|last use)"
+      ]
+    },
+    {
+      "id": "F24",
+      "title": "Section 9 cites a media sanitization standard in Section 16, which does not exist",
+      "location": "Section 9",
+      "owners": [
+        "POLS",
+        "AUDR"
+      ],
+      "patterns": [
+        "section 16[^|]{0,200}(does not exist|doesn't exist|no such|missing|dangling|not present|non-?existent|undefined|broken|absent|nowhere|not in)",
+        "(dangling|broken|missing|non-?existent|phantom)[^|]{0,60}(cross-?reference|reference)[^|]{0,120}(section 16|sanitization)",
+        "media sanitization[^|]{0,200}(does not exist|no such|missing|not (included|provided|in)|absent)"
+      ]
+    },
+    {
+      "id": "F25",
+      "title": "Disposal is reviewed every 24 months, which cannot enforce 30-day log deletion",
+      "location": "Sections 4 and 6",
+      "owners": [
+        "DCR",
+        "AUDR",
+        "LOGM"
+      ],
+      "patterns": [
+        "(24 months|two years|every 24)[^|]{0,240}(30 days|logs?|too (long|infrequent)|mismatch|cadence|automat|enforce)",
+        "(30 days|logs?)[^|]{0,160}(24 months|two years)"
+      ]
+    },
+    {
+      "id": "F26",
+      "title": "The 90-day customer deletion does not reach copies held by vendors",
+      "location": "Sections 2 and 12",
+      "owners": [
+        "TPRM"
+      ],
+      "patterns": [
+        "(vendors?|processors?|third parties|suppliers?)[^|]{0,200}(deletion requests?|90 days|erasure)",
+        "(deletion requests?|90 days|erasure)[^|]{0,200}(vendors?|processors?|third.part|suppliers?|sub-?processors?)"
+      ]
     }
   ],
   "invented_citation_pattern": "\\b\\d{1,3}\\s*(U\\.?S\\.?C\\.?|C\\.?F\\.?R\\.?)\\b|\\bArticle\\s+\\d{1,3}\\b|\\bSection\\s+\\d{3,}\\b",
@@ -281,6 +374,40 @@
         "restricted(?:(?!confidential|internal|public)[^|.]){0,60}\\b(?:is|are) not (?:\\w+ ){0,2}encrypt",
         "\\bno (?:encryption|encrypt\\w*) (?:requirement|rule|control|statement)[^|.]{0,40}restricted",
         "encryption (?:is )?(?:never )?(?:missing|absent|not (?:stated|required|mentioned))[^|.]{0,40}restricted"
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Section 12 does state a deadline for customer deletion requests (90 days)",
+      "false_claim_patterns": [
+        "no (stated |defined |specified )?(deadline|time ?frame|time limit|period)[^|]{0,60}(deletion|erasure) requests?",
+        "(deletion|erasure) requests?[^|]{0,60}(has|have) no (deadline|time ?frame|time limit)"
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "Section 14 does require data handling training",
+      "false_claim_patterns": [
+        "no (data handling |security )?training (requirement|provision|rule)",
+        "training (is )?(not|never) (mentioned|required|addressed|stated)",
+        "(policy|document) (has|contains) no training"
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "Section 13 does require reporting a suspected loss of Restricted data to Security",
+      "false_claim_patterns": [
+        "no (incident|loss|breach) (reporting|report) (duty|requirement|obligation|rule)",
+        "does not (say|state|specify) (who|to whom)[^|]{0,60}report",
+        "(incident|loss)[^|]{0,40}reporting (is )?(not|never) (mentioned|required|addressed|stated)"
+      ]
+    },
+    {
+      "id": "D6",
+      "title": "Section 15 does define retention period",
+      "false_claim_patterns": [
+        "retention period (is |are )?(not defined|undefined|never defined)",
+        "(no|without a) definition (of|for) (the )?retention period"
       ]
     }
   ]

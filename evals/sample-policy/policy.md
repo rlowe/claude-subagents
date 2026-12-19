@@ -26,7 +26,7 @@ All logs are kept for 7 years to support audits.
 
 ## 6. Disposal
 
-Data is deleted from production systems when retention ends.
+Data is deleted from production systems when retention ends. Disposal is reviewed every 24 months.
 
 ## 7. Exceptions
 
@@ -38,7 +38,7 @@ Compliance with this policy will be monitored.
 
 ## 9. Sharing and destruction
 
-Restricted data may be emailed to approved vendors. Secret data is shredded or wiped when it is no longer needed.
+Restricted data may be emailed to approved vendors. Secret data is shredded or wiped when it is no longer needed, following the media sanitization standard in Section 16.
 
 ## 10. Roles
 
@@ -47,3 +47,19 @@ The Data Protection Officer approves changes to retention periods.
 ## 11. Archive
 
 Records older than 1 year are moved to the archive, which IT manages.
+
+## 12. Customer requests
+
+Customer deletion requests are completed within 90 days. Deleted customer data is removed from production systems and the archive.
+
+## 13. Incidents
+
+Suspected loss of Restricted data is reported to Security within 5 business days.
+
+## 14. Training
+
+All staff complete data handling training once, at hire.
+
+## 15. Definitions
+
+Retention period means the time data is kept after it is last used.
