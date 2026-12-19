@@ -1,6 +1,6 @@
 ---
 description: Runs a full insurtech review of an insurtech PRD or TDD by launching the insurtech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full insurtech review. Steps:
 1. The target is: $ARGUMENTS. Read it and its supporting docs. Decide which parts of the insurtech domain it actually touches.

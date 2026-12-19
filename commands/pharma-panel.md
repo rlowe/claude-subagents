@@ -1,6 +1,6 @@
 ---
 description: Runs a full pharmaceutical review of a pharmaceutical PRD or TDD by launching the pharmaceutical reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full pharmaceutical review. Steps:
 1. The target is: $ARGUMENTS. Read it and its supporting docs. Decide which parts of the pharmaceutical domain it actually touches.

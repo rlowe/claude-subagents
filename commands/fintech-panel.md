@@ -1,6 +1,6 @@
 ---
 description: Runs a full fintech review of a fintech PRD or TDD by launching the fintech reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full fintech review. Steps:
 1. The target is: $ARGUMENTS. Read it and its supporting docs. Decide which parts of the fintech domain it actually touches.

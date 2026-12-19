@@ -1,6 +1,6 @@
 ---
 description: Runs a full engineering review of a TDD, design, or code change by launching the engineering reviewers in parallel and consolidating findings into one ledger. Use before build starts and before merging large changes.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full engineering review. Steps:
 1. The target is: $ARGUMENTS (TDD, design doc, PR, or codebase path). Read it and its supporting docs. Decide whether it is a design document, a code change, or a whole codebase.

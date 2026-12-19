@@ -1,6 +1,6 @@
 ---
 description: Runs a full adversarial review of a live-events PRD or TDD by launching every role reviewer in parallel and consolidating the findings into a ledger. Use for a major document before it goes to a client or into build.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full role review. Steps:
 1. The target is: $ARGUMENTS. Read it and its supporting docs so you can brief each reviewer.

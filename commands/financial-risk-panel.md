@@ -1,6 +1,6 @@
 ---
 description: Runs a full financial risk review of a financial product plan, risk framework, or system design by launching the financial risk reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full financial risk review. Steps:
 1. The target is: $ARGUMENTS. Read it and its supporting docs. Decide which parts of the financial risk domain it actually touches.

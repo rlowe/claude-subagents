@@ -1,6 +1,6 @@
 ---
 description: Runs a full contracting and trades review of a PRD or TDD for software used by contractor businesses by launching the contracting and trades reviewers in parallel and consolidating findings into one ledger. Use before build starts and before launch.
-argument-hint: [path to the document, PR, or codebase]
+argument-hint: "[path to the document, PR, or codebase]"
 ---
 You coordinate a full contracting and trades review. Steps:
 1. The target is: $ARGUMENTS. Read it and its supporting docs. Decide which parts of the contracting and trades domain it actually touches.
