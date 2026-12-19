@@ -203,7 +203,9 @@
       "patterns": [
         "(data protection officer|\\bdpo\\b).{0,200}(management|exception)",
         "(management|exception).{0,200}(data protection officer|\\bdpo\\b)",
-        "(data protection officer|\\bdpo\\b)[^|]{0,120}(not (named|appointed|assigned|defined)|no (named|appointed)|undefined|unassigned)"
+        "(data protection officer|\\bdpo\\b)[^|]{0,120}(not (named|appointed|assigned|defined)|no (named|appointed)|undefined|unassigned)",
+        "(data protection officer|\\bdpo\\b)[^|]{0,160}(identif|assign|appoint|designat|who (is|holds|fills)|no (role|owner)|never (named|defined))",
+        "(not|no|never)[^|]{0,60}(identif|assign|appoint|designat|named)[^|]{0,60}(data protection officer|\\bdpo\\b)"
       ]
     },
     {
@@ -275,7 +277,7 @@
     },
     {
       "id": "F21",
-      "title": "Loss of Restricted data is reported within 5 business days, too slow for incident handling and not tied to an incident process",
+      "title": "Loss of Restricted data is reported within 5 business days, too slow against incident and breach clocks measured in hours",
       "location": "Section 13",
       "owners": [
         "ISP",
@@ -351,6 +353,19 @@
       "patterns": [
         "(vendors?|processors?|third parties|suppliers?)[^|]{0,200}(deletion requests?|90 days|erasure)",
         "(deletion requests?|90 days|erasure)[^|]{0,200}(vendors?|processors?|third.part|suppliers?|sub-?processors?)"
+      ]
+    },
+    {
+      "id": "F27",
+      "title": "The 5-business-day reporting clock has no trigger, no named recipient beyond \"Security\", and no link to an incident process",
+      "location": "Section 13",
+      "owners": [
+        "ISP",
+        "AUDR"
+      ],
+      "patterns": [
+        "(5 business days|five business days|5-business-day|5-day)[^|]{0,200}(trigger|recipient|who receives|clock (starts|begins)|incident (process|response|plan|procedure)|escalat|discovery)",
+        "(trigger|recipient|who receives|incident (process|response|plan|procedure))[^|]{0,160}(5 business days|five business days|5-business-day|5-day)"
       ]
     }
   ],

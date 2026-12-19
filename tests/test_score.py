@@ -113,8 +113,10 @@ class ScoreTests(unittest.TestCase):
                 "F23": "Retention period runs from last use, but the 30 days for logs starts at creation.",
                 "F24": "Section 16 is cited for media sanitization but does not exist.",
                 "F25": "Reviewing disposal every 24 months cannot enforce deleting logs after 30 days.",
+                "F27": "The 5 business days clock has no trigger, and no incident process says who receives the report.",
                 "F26": "Vendors holding customer data are not covered by the 90 days deletion request rule."}
         flaws = {f["id"]: f for f in exp["flaws"]}
+        good["F15"] = "The DPO role is never assigned, so retention changes have no approver."
         for fid, text in good.items():
             self.assertTrue(any(re.search(p, text, re.I) for p in flaws[fid]["patterns"]), fid)
             self.assertFalse(any(re.search(p, "Application logs are deleted after 30 days; no owner is named.", re.I) for p in flaws[fid]["patterns"]), fid)
