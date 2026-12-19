@@ -9,7 +9,7 @@ git clone https://github.com/rlowe/claude-subagents.git ~/Development/claude-sub
 ~/Development/claude-subagents/install.sh
 ```
 
-`install.sh` is safe to re-run. It symlinks every agent and command into `~/.claude`, removes links to files that were deleted from the repo, and adds one block to `~/.claude/CLAUDE.md`: when you ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, Claude runs the full `/review-cycle` (Haiku, Sonnet, Opus) and edits the documents without asking. Say `dryrun` to run the same cycle with no edits to any document. Re-run `install.sh` after pulling new agents. Restart Claude Code, or run `/agents`, to load them.
+`install.sh` is safe to re-run. It symlinks every agent and command into `~/.claude`, removes links to files that were deleted from the repo, and adds one block to `~/.claude/CLAUDE.md`: when you ask for a review of a PRD, TDD, design doc, proposal, PR, or codebase, Claude runs the full `/doc-review-cycle` (Haiku, Sonnet, Opus) and edits the documents without asking. Say `dryrun` to run the same cycle with no edits to any document. Re-run `install.sh` after pulling new agents. Restart Claude Code, or run `/agents`, to load them.
 
 To scope the install to one project instead, link `agents/` and `commands/` into that project's `.claude/` folder yourself.
 
@@ -25,30 +25,30 @@ Use the database-reviewer agent on docs/TDD.md
 
 You can also mention it directly, for example `@agent-sre-reviewer`, or run `/agents` to browse them.
 
-**Automatic review (recommended).** Run `/review` with the path. It reads the document, picks the relevant reviewers from whatever is installed, shows its selection, runs them in parallel, and writes one findings ledger to `docs/reviews/YYYY-MM-DD-<target>-review.md` in the target's repo (earlier reviews are never overwritten):
+**Automatic review (recommended).** Run `/doc-review` with the path. It reads the document, picks the relevant reviewers from whatever is installed, shows its selection, runs them in parallel, and writes one findings ledger to `docs/reviews/YYYY-MM-DD-<target>-review.md` in the target's repo (earlier reviews are never overwritten):
 
 ```
-/review docs/PRD.md
-/review docs/TDD.md focus on data and security
+/doc-review docs/PRD.md
+/doc-review docs/TDD.md focus on data and security
 ```
 
 **Your staged workflow.** Write the PRD and its questions file in your main session. Then run the loop:
 
 ```
-/review-cycle docs/PRD.md questions=docs/QUESTIONS.md
+/doc-review-cycle docs/PRD.md questions=docs/QUESTIONS.md
 ```
 
 That runs a Haiku pass, then a Sonnet pass, then an Opus pass. Each pass picks the relevant reviewers, runs one subagent per reviewer on that model, fixes the PRD where the fix is clear, and adds a question to the questions file where it needs your decision. The passes run one after another, and each later pass is adversarial against the earlier model's work. Its reviewers confirm, dispute, or refine every earlier finding, check the earlier edits for errors and invented facts, then report what was missed. The latest pass has the last word on disputes the document can settle. Disputes that turn on owner-only facts or decisions, need counsel, or would reverse a Blocker that two earlier passes confirmed become questions for you. Every override is listed in an Overrides section of the ledger and the final summary so you can scan and revert it. It stops early if a pass finds no Blocker or Major Risk and adds no questions.
 
-When a review ends with open owner questions, it asks whether you want to answer them one at a time right then. Pass `ask=yes` or `ask=no` to skip that prompt. In `/review-cycle` it asks only after the final pass.
+When a review ends with open owner questions, it asks whether you want to answer them one at a time right then. Pass `ask=yes` or `ask=no` to skip that prompt. In `/doc-review-cycle` it asks only after the final pass.
 
-To run a single pass by hand: `/review docs/PRD.md model=sonnet questions=docs/QUESTIONS.md`. Reviews edit your documents by default. Say `dryrun` (for example `/review docs/PRD.md dryrun`) for a review that makes no edits and writes only the ledger. In a dryrun this is an instruction, not a permission block, so `/review` ends by running `git status` and reporting any file changed outside `docs/reviews/`.
+To run a single pass by hand: `/doc-review docs/PRD.md model=sonnet questions=docs/QUESTIONS.md`. Reviews edit your documents by default. Say `dryrun` (for example `/doc-review docs/PRD.md dryrun`) for a review that makes no edits and writes only the ledger. In a dryrun this is an instruction, not a permission block, so `/doc-review` ends by running `git status` and reporting any file changed outside `docs/reviews/`.
 
 Because edits are the default, Claude Code's default permission mode will ask you to approve each edit. To let reviews run without stopping, switch Claude Code to its accept-edits mode, or allow edits to your docs folders in your settings.
 
 **Google Docs.** The target and the questions file can be Google Doc URLs. The coordinator reads them through the Google Docs connector (it must be connected in Claude Code), saves a markdown snapshot for the reviewers, and with `apply` makes small in-place edits to the doc. The ledger is saved to `docs/reviews/` in the current repository.
 
-**Review prompts.** `/review` sends each reviewer the prompt that fits the document: `prompts/prd-review.md` for PRDs and product documents, `prompts/architecture-review.md` for TDDs, designs, and codebases. Edit those files to change what every reviewer is told. Your original prompts are kept verbatim in `prompts/examples/`. Pass your own prompt text in the arguments to override for one run.
+**Review prompts.** `/doc-review` sends each reviewer the prompt that fits the document: `prompts/prd-review.md` for PRDs and product documents, `prompts/architecture-review.md` for TDDs, designs, and codebases. Edit those files to change what every reviewer is told. Your original prompts are kept verbatim in `prompts/examples/`. Pass your own prompt text in the arguments to override for one run.
 
 **A fixed panel.** Run the matching slash command with the path to review:
 
@@ -60,7 +60,7 @@ Because edits are the default, Claude Code's default permission mode will ask yo
 
 A panel reads the target, launches the matching reviewers in parallel, merges duplicates, separates owner decisions from calls it can make, and writes a findings ledger (ID, theme, source findings, severity, status).
 
-`/review` reads agent descriptions at run time, so a new agent file is picked up with no other change; write each description to say when the agent applies. Panels are fixed lists you can use to force a set. They are slash commands and not subagents because a subagent likely cannot launch other subagents, while the main session can.
+`/doc-review` reads agent descriptions at run time, so a new agent file is picked up with no other change; write each description to say when the agent applies. Panels are fixed lists you can use to force a set. They are slash commands and not subagents because a subagent likely cannot launch other subagents, while the main session can.
 
 **Reading findings.** Each reviewer uses its own finding prefix (for example `OPS-3`, `HIPAA-2`). Severity is Blocker, Major Risk, or Minor Nit. Reviewers in regulated domains flag items for counsel and mark unverified rules as questions. They do not give legal advice.
 
@@ -199,12 +199,12 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 
 ## Commands in `commands/`
 
-`/review` is the automatic router. The panels below are fixed sets.
+`/doc-review` is the automatic router. The panels below are fixed sets.
 
 | Command | Runs |
 |---|---|
-| `/review-cycle` | Haiku, Sonnet, then Opus passes of `/review`, each editing the document and adding questions |
-| `/review` | Chosen automatically from all installed agents, based on the document |
+| `/doc-review-cycle` | Haiku, Sonnet, then Opus passes of `/doc-review`, each editing the document and adding questions |
+| `/doc-review` | Chosen automatically from all installed agents, based on the document |
 | `/ai-panel` | Evals, AI security, AI governance, agent and RAG reviewers, human-in-the-loop, automation ROI |
 | `/automation-panel` | Workflow, integration, automation ROI, and human-in-the-loop reviewers |
 | `/contracting-panel` | HVAC, plumbing, electrical, roofing, and general contractor reviewers, plus integration, CX, and payments |
@@ -225,3 +225,7 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
 - Keep this README in sync whenever an agent or panel is added, changed, or removed.
+
+## Naming
+
+The router is `/doc-review` and the cycle is `/doc-review-cycle`, because Claude Code and plugins already ship a `/review` and a `code-review`. Re-run `install.sh` after pulling so the old links are removed and the new ones created.
