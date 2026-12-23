@@ -1,6 +1,6 @@
 # claude-subagents
 
-92 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, and client documents. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
+149 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, client documents, and court filings. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
 
 ## Install
 
@@ -76,6 +76,7 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 | Pricing client work | `estimator-scoper`, then `proposal-reviewer` before sending |
 | Every AI-generated PR | `adversarial-code-reviewer`, ideally on a different model than the author |
 | Client technology audit | `tech-debt-auditor`, then `/engineering-panel` on the codebase |
+| Court filing or sworn statement | `opposing-counsel-reviewer`, `cross-examination-reviewer`, and `cite-check-reviewer`, then `court-clerk-reviewer` last |
 | Any plan or decision | `devils-advocate` |
 
 ## Agents
@@ -233,6 +234,113 @@ For policies tied to GLBA, DORA, NIS2, GDPR, SOC 2, or ISO 27001. Run by `/polic
 | [roofing-contractor-reviewer](agents/roofing-contractor-reviewer.md) | opus | Reviews field-service and contractor software PRDs from a roofing contractor's view, covering measurement, storm-surge sales, insurance claims work, and crew scheduling. Finding prefix ROOF. Use on anything a roofing company would use. |
 | [general-contractor-reviewer](agents/general-contractor-reviewer.md) | opus | Reviews field-service and construction software PRDs from a general contractor's view, covering licensing, bonding, contracts, change orders, liens, and subcontractor management. Finding prefix GC. Use on estimating, project, or billing tools for residential or light commercial work. |
 
+### Legal
+
+For court filings, sworn statements, agreements, and hearing preparation. Each agent plays one role and is written for no particular jurisdiction: it marks rules, deadlines, and fees as items to verify and does not give legal advice.
+
+- Ask for them by name, for example `Use the opposing-counsel-reviewer agent on motion.md`, and say which side you are on. Good first picks before a filing are `opposing-counsel-reviewer`, `cross-examination-reviewer`, `cite-check-reviewer`, and `court-clerk-reviewer`.
+- Several family court roles sit close together. `guardian-ad-litem-reviewer` looks at best interests, `child-attorney-reviewer` at the child's wishes and rights, and `custody-evaluator-reviewer` at the evidence. `family-law-attorney-reviewer` is the generalist; use a specialist when one issue dominates.
+- `/doc-review` can also select them, but it has no legal review prompt and it edits documents by default. Pass `dryrun` on anything a person will sign or swear to.
+- `cite-check-reviewer` is the only one with web access. It is told to search for the cited authority only, never case facts, but that is an instruction and not a block.
+- Findings can quote private facts. Keep case files and `docs/reviews/` out of public repositories.
+
+**Courtroom roles**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [judge-reviewer](agents/judge-reviewer.md) | opus | Reviews court filings and proposed orders from the bench, covering the relief requested, the legal standard, the record, credibility, and whether an order could be enforced. Finding prefix JDG. Use on motions, briefs, petitions, and proposed orders before filing. |
+| [prosecutor-reviewer](agents/prosecutor-reviewer.md) | opus | Reviews criminal case materials from a prosecutor's view, covering elements of the charge, burden of proof, witness and evidence strength, charging decisions, and disclosure duties. Finding prefix PROS. Use on charging documents, criminal case summaries, and trial outlines, and to test a defense theory. Not for civil or family matters. |
+| [defense-lawyer-reviewer](agents/defense-lawyer-reviewer.md) | opus | Reviews case materials from a defense lawyer's view, covering failures of proof, affirmative defenses, suppression and dismissal grounds, and risk to the client. Finding prefix DEFL. Use on criminal charges or civil complaints to find the strongest defense, or to test a case before the defense does. |
+| [opposing-counsel-reviewer](agents/opposing-counsel-reviewer.md) | opus | Attacks a draft filing, letter, or proposal the way the other side's lawyer would, covering weak facts, bad admissions, overreach, and likely counter-motions. Finding prefix OPPC. Use on any legal draft before it is filed, served, or sent to the other side. |
+| [appellate-lawyer-reviewer](agents/appellate-lawyer-reviewer.md) | opus | Reviews trial-level filings, transcripts, and orders for appeal, covering issue preservation, standard of review, the record, finality, and harmless error. Finding prefix APPL. Use before a hearing to protect the record, or after an order when an appeal is being weighed. |
+| [juror-reviewer](agents/juror-reviewer.md) | sonnet | Reads case themes, openings, closings, and witness outlines as an ordinary juror, covering clarity, credibility, fairness, and what a non-lawyer would remember. Finding prefix JUR. Use on jury trial materials, or on any narrative that must persuade a non-lawyer. |
+
+**Parties**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [plaintiff-reviewer](agents/plaintiff-reviewer.md) | opus | Reviews case materials as the plaintiff or petitioner, covering whether the story is accurate and complete, whether the relief solves the problem, and the cost and burden of proving it. Finding prefix PLTF. Use on complaints, petitions, demand letters, and settlement terms from the filing party's side. |
+| [defendant-reviewer](agents/defendant-reviewer.md) | opus | Reviews case materials as the defendant or respondent, covering accuracy of the allegations, what must be answered, personal exposure, and whether proposed terms can be met. Finding prefix DFDT. Use on complaints, petitions, answers, and settlement terms from the responding party's side. |
+| [self-represented-litigant-reviewer](agents/self-represented-litigant-reviewer.md) | sonnet | Reviews legal documents and instructions for a person without a lawyer, covering plain English, next steps, deadlines to confirm, forms, and when to get legal help. Finding prefix SRL. Use on court forms, orders, notices, and filings that a non-lawyer must understand or prepare. |
+
+**Filing and proof**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [court-clerk-reviewer](agents/court-clerk-reviewer.md) | sonnet | Checks filings the way a court clerk would at intake, covering caption, form, signatures, attachments, redaction, fees, service, and deadlines to verify. Finding prefix CLRK. Use on any document as the last check before filing. |
+| [judicial-law-clerk-reviewer](agents/judicial-law-clerk-reviewer.md) | opus | Reviews briefs and motions as a judge's law clerk writing a bench memo, covering whether the law and the record support each request, on both sides. Finding prefix JLAW. Use on briefs, motions, and oppositions before filing or argument. |
+| [cite-check-reviewer](agents/cite-check-reviewer.md) | opus | Verifies legal citations and quotations in a document, covering whether each authority exists, says what is claimed, is quoted accurately, and is still good law. Finding prefix CITE. Use on any brief, motion, or memo that cites authority, above all when AI helped draft it. |
+| [evidence-reviewer](agents/evidence-reviewer.md) | opus | Reviews exhibits and sworn statements for admissibility and proof, covering hearsay, authentication, personal knowledge, relevance, completeness, and missing exhibits. Finding prefix EVID. Use on certifications, affidavits, exhibit lists, and trial or hearing preparation. |
+| [cross-examination-reviewer](agents/cross-examination-reviewer.md) | opus | Tests sworn statements and testimony outlines as a cross-examiner, covering contradictions, absolutes, dates, prior statements, bias, and damaging concessions. Finding prefix XEXM. Use on affidavits, certifications, declarations, and witness preparation before signing or testifying. |
+
+**Family court, core roles**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [family-law-attorney-reviewer](agents/family-law-attorney-reviewer.md) | opus | Reviews family court filings, agreements, and strategy as the filer's own lawyer, covering custody, support, property, enforceability, and litigation risk. Finding prefix FAML. Use on divorce, custody, support, and post-judgment matters before a filing or an agreement is signed. |
+| [parent-coordinator-reviewer](agents/parent-coordinator-reviewer.md) | opus | Reviews parenting plans, custody orders, and co-parent communication as a parenting coordinator, covering ambiguity, schedules, exchanges, decision rules, and conflict triggers. Finding prefix PCO. Use on parenting plans and co-parenting disputes or messages. |
+| [mediator-reviewer](agents/mediator-reviewer.md) | opus | Reviews disputes and settlement proposals as a neutral mediator, covering each side's interests, common ground, workable options, reality checks, and durable terms. Finding prefix MEDI. Use before mediation or when drafting or answering a settlement proposal, in family or other civil matters. |
+| [guardian-ad-litem-reviewer](agents/guardian-ad-litem-reviewer.md) | opus | Reviews custody and child-related filings from the child's side only, covering safety, stability, needs, the child's voice, and harm from the conflict. Finding prefix GAL. Use on custody, visitation, relocation, and child welfare materials. |
+| [custody-evaluator-reviewer](agents/custody-evaluator-reviewer.md) | opus | Tests parenting and custody claims against the evidence as a forensic custody evaluator would, covering data sources, corroboration, bias, alternative explanations, and method. Finding prefix CUSE. Use on custody evaluations, parenting certifications, and claims about a parent's fitness or conduct. |
+| [child-support-reviewer](agents/child-support-reviewer.md) | opus | Reviews child support requests, calculations, and enforcement papers as a child support officer, covering income, inputs, payment history, arrears, and proof. Finding prefix CSUP. Use on support applications, modification requests, arrears statements, and enforcement motions. |
+| [forensic-accountant-reviewer](agents/forensic-accountant-reviewer.md) | opus | Reviews financial disclosures and supporting records as a forensic accountant, covering income, assets, debts, tracing, inconsistencies, and missing documents. Finding prefix FACC. Use on financial statements, case information or disclosure forms, business records, and property division claims. |
+
+**Family court, children**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [child-attorney-reviewer](agents/child-attorney-reviewer.md) | opus | Reviews custody materials as the attorney for the child, covering the child's stated wishes, legal rights, confidentiality, and representation separate from either parent. Finding prefix CATT. Use when a child has or may need their own lawyer. |
+| [child-perspective-reviewer](agents/child-perspective-reviewer.md) | sonnet | Reads parenting plans, schedules, and messages from a child's point of view at a stated age, covering daily life, loyalty pressure, and what the child would hear or feel. Finding prefix KID. Use on parenting plans and any message a child may see. |
+| [child-therapist-reviewer](agents/child-therapist-reviewer.md) | opus | Reviews custody materials as a child therapist, covering developmental fit, stress from conflict, therapy access and consent, and misuse of therapy in litigation. Finding prefix CTHR. Use on parenting plans and on filings that rely on a child's therapy or behavior. |
+| [reunification-therapist-reviewer](agents/reunification-therapist-reviewer.md) | opus | Reviews reunification and contact-resistance proposals, covering safety screening, competing causes, pacing, measurable goals, and stopping points. Finding prefix REUN. Use when a child resists or has lost contact with a parent. |
+| [parenting-time-supervisor-reviewer](agents/parenting-time-supervisor-reviewer.md) | sonnet | Reviews supervised parenting time orders and visit reports, covering supervisor role, safety rules, logistics, factual reporting, and the path to change. Finding prefix SUPV. Use on supervised visitation terms, provider rules, and visit notes. |
+| [child-protective-services-reviewer](agents/child-protective-services-reviewer.md) | opus | Reviews child safety allegations and safety plans as a child protective services caseworker, covering specific harm, sources, immediacy, protective factors, and next steps. Finding prefix CPSW. Use on filings that allege abuse or neglect, and on agency findings or safety plans. |
+| [school-representative-reviewer](agents/school-representative-reviewer.md) | sonnet | Reviews custody materials from a school's view, covering enrollment, attendance, records access, pickup authority, special education, and communication with both parents. Finding prefix SCHL. Use on parenting plans, education disputes, and filings that cite school records. |
+| [pediatric-health-reviewer](agents/pediatric-health-reviewer.md) | sonnet | Reviews child health terms and claims from a pediatric care view, covering medical decision authority, continuity of care, medication, records, insurance, and emergencies. Finding prefix PEDS. Use on parenting plans and disputes about a child's medical care. |
+
+**Family court, safety, evaluation, and settlement**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [co-parent-communication-reviewer](agents/co-parent-communication-reviewer.md) | sonnet | Reviews messages between separated parents before sending, covering tone, brevity, clear requests, escalation, and how the message would read as an exhibit. Finding prefix COPC. Use on co-parent emails, texts, and parenting app messages. |
+| [collaborative-divorce-attorney-reviewer](agents/collaborative-divorce-attorney-reviewer.md) | opus | Reviews divorce proposals as a collaborative law attorney, covering suitability, full disclosure, interest-based options, neutral experts, and the cost of withdrawal. Finding prefix COLL. Use when parties are weighing or working in a collaborative process. |
+| [family-arbitrator-reviewer](agents/family-arbitrator-reviewer.md) | opus | Reviews arbitration agreements and submissions in family matters, covering scope, consent, procedure, record, award, and court review. Finding prefix ARBT. Use before agreeing to arbitrate a family dispute or on arbitration briefs. |
+| [settlement-panelist-reviewer](agents/settlement-panelist-reviewer.md) | opus | Reviews family settlement statements as a settlement judge or early settlement panelist, covering disputed issues, supported numbers, realistic ranges, and a recommendation both sides can weigh. Finding prefix SETP. Use before a settlement conference or panel. |
+| [domestic-violence-advocate-reviewer](agents/domestic-violence-advocate-reviewer.md) | opus | Reviews family court documents for safety, covering coercive control, location disclosure, exchange risks, contact terms, and support services. Finding prefix DVAD. Use when there is any history or claim of abuse, threats, stalking, or control. |
+| [protective-order-reviewer](agents/protective-order-reviewer.md) | opus | Reviews protective or restraining order papers for either side, covering the qualifying conduct, relationship, specific incidents, requested terms, and effect on custody. Finding prefix PROT. Use on applications, responses, and existing orders. |
+| [substance-use-evaluator-reviewer](agents/substance-use-evaluator-reviewer.md) | opus | Reviews substance use claims, evaluations, and testing terms in custody matters, covering evidence, link to parenting, test design, and steps to change. Finding prefix SUBS. Use when alcohol or drug use is alleged or a testing order is proposed. |
+| [psychological-evaluation-reviewer](agents/psychological-evaluation-reviewer.md) | opus | Reviews psychological and parental fitness evaluations, covering referral question, test choice, data, limits, bias, and whether conclusions follow. Finding prefix PSYE. Use on an evaluation report, a request for one, or a filing that quotes one. |
+
+**Family court, money and property**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [alimony-reviewer](agents/alimony-reviewer.md) | opus | Reviews alimony or spousal support claims, covering need, ability to pay, marital standard of living, duration, and grounds to change or end support. Finding prefix ALIM. Use on support requests, responses, and agreement terms. |
+| [property-division-reviewer](agents/property-division-reviewer.md) | opus | Reviews division of marital assets and debts, covering inventory, marital or separate character, valuation date, tracing, offsets, and transfer mechanics. Finding prefix PROP. Use on asset schedules, property claims, and settlement terms. |
+| [vocational-expert-reviewer](agents/vocational-expert-reviewer.md) | opus | Reviews earning capacity and imputed income claims, covering work history, credentials, local jobs, barriers, and time and cost to re-enter work. Finding prefix VOCX. Use when a party is said to be unemployed or underemployed. |
+| [business-valuation-reviewer](agents/business-valuation-reviewer.md) | opus | Reviews valuations of a closely held business or practice in divorce, covering standard of value, method, normalizing adjustments, goodwill, discounts, and double counting. Finding prefix BVAL. Use on valuation reports or any claim about what a business is worth. |
+| [real-estate-appraisal-reviewer](agents/real-estate-appraisal-reviewer.md) | sonnet | Reviews home and property values in divorce, covering appraisal basis, comparables, condition, liens, equity math, and buyout or sale terms. Finding prefix REAP. Use on appraisals, equity claims, and terms for the marital home. |
+| [retirement-division-reviewer](agents/retirement-division-reviewer.md) | opus | Reviews division of pensions and retirement accounts, covering plan identification, division method, dates, survivor benefits, loans, and the order a plan needs. Finding prefix RETD. Use on agreements and draft QDROs or similar orders. |
+| [divorce-tax-reviewer](agents/divorce-tax-reviewer.md) | opus | Reviews tax effects of divorce terms, covering filing status, dependents, support, asset transfers, home sale, retirement, and past joint returns. Finding prefix DTAX. Use on settlement proposals and financial terms before signing. |
+| [divorce-financial-planner-reviewer](agents/divorce-financial-planner-reviewer.md) | opus | Reviews settlement terms for long-term financial workability, covering two-household budgets, cash flow, liquidity, insurance, and side-by-side scenarios. Finding prefix DFPL. Use when comparing settlement options. |
+| [post-divorce-estate-reviewer](agents/post-divorce-estate-reviewer.md) | sonnet | Reviews estate and beneficiary loose ends after separation or divorce, covering wills, beneficiary forms, powers of attorney, guardianship nominations, and insurance duties. Finding prefix PDES. Use on settlement terms and post-judgment checklists. |
+
+**Family court, procedure and specialist matters**
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [marital-agreement-reviewer](agents/marital-agreement-reviewer.md) | opus | Reviews prenuptial, postnuptial, separation, and divorce settlement agreements, covering disclosure, voluntariness, completeness, drafting gaps, and enforceability. Finding prefix MAGR. Use before signing or when an agreement is challenged. |
+| [post-judgment-modification-reviewer](agents/post-judgment-modification-reviewer.md) | opus | Reviews requests to change custody, parenting time, or support after judgment, covering the current order, changed circumstances, proof, and effective date. Finding prefix PJMD. Use on modification motions and oppositions. |
+| [order-enforcement-reviewer](agents/order-enforcement-reviewer.md) | opus | Reviews enforcement and contempt papers in family cases, covering the exact order, notice, violation log, ability to comply, defenses, and remedy. Finding prefix ENFC. Use on motions to enforce, contempt papers, and responses. |
+| [interstate-custody-support-reviewer](agents/interstate-custody-support-reviewer.md) | opus | Reviews family cases that cross state or national borders, covering jurisdiction, home state facts, registration, competing orders, and child abduction concerns. Finding prefix INTJ. Use when parents, children, or orders are in different states or countries. |
+| [relocation-reviewer](agents/relocation-reviewer.md) | opus | Reviews requests to move with a child and oppositions, covering notice, reasons, effect on the child, a workable new schedule, and travel cost. Finding prefix RELO. Use on proposed moves that would change parenting time. |
+| [parentage-reviewer](agents/parentage-reviewer.md) | opus | Reviews parentage matters, covering legal parent status, presumptions, acknowledgments, genetic testing, assisted reproduction, and effect on custody and support. Finding prefix PRNT. Use when legal parentage is unclear, disputed, or needs to be established. |
+| [third-party-custody-reviewer](agents/third-party-custody-reviewer.md) | opus | Reviews custody or visitation claims by grandparents, stepparents, and other caregivers, covering standing, the parents' rights, the existing bond, and harm to the child. Finding prefix TPCU. Use when someone other than a legal parent seeks time, custody, or guardianship. |
+| [discovery-reviewer](agents/discovery-reviewer.md) | opus | Reviews discovery requests and responses in family cases, covering scope, precision, completeness, objections, privilege, privacy, and follow-up on gaps. Finding prefix DISC. Use on interrogatories, document requests, subpoenas, answers, and deficiency letters. |
+| [family-case-manager-reviewer](agents/family-case-manager-reviewer.md) | sonnet | Reviews the state of a family case as a court case manager, covering open issues, missing filings, scheduling orders, required programs, and hearing readiness. Finding prefix FCMG. Use on case summaries, scheduling orders, and task lists. |
+| [family-trial-attorney-reviewer](agents/family-trial-attorney-reviewer.md) | opus | Reviews family trial preparation, covering theory of the case, issue-by-issue proof, witness order, exhibits, time limits, and proposed findings. Finding prefix FTRL. Use on trial plans, outlines, and proposed findings for a bench trial. |
+| [counsel-fee-reviewer](agents/counsel-fee-reviewer.md) | opus | Reviews counsel fee requests and oppositions in family cases, covering legal basis, need and ability to pay, reasonableness, billing records, and litigation conduct. Finding prefix FEES. Use on fee applications and fee clauses. |
+
 ### AI
 
 | Agent | Model | Purpose |
@@ -285,7 +393,7 @@ For policies tied to GLBA, DORA, NIS2, GDPR, SOC 2, or ISO 27001. Run by `/polic
 
 - One file per agent in `agents/`, with `name`, `description`, `tools`, and `model` frontmatter. Descriptions must be valid YAML (no `: ` inside the text).
 - One file per panel in `commands/`, with `description` and `argument-hint` frontmatter.
-- Reviewers have `Read, Grep, Glob`, plus `Write` only to save their findings file, and never edit the document under review.
+- Reviewers have `Read, Grep, Glob`, plus `Write` only to save their findings file, and never edit the document under review. `cite-check-reviewer` also has `WebSearch` and `WebFetch`, because it must open the authorities it checks.
 - Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
