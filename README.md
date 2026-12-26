@@ -1,6 +1,6 @@
 # claude-subagents
 
-149 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, client documents, and court filings. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
+150 Claude Code subagents and 11 slash-command panels for reviewing PRDs, TDDs, code, corporate policies, client documents, and court filings, plus a Bambu Lab printer repair technician. Every reviewer is deliberately specific to one role or domain. Add a new agent instead of widening an existing one.
 
 ## Install
 
@@ -77,6 +77,7 @@ A panel reads the target, launches the matching reviewers in parallel, merges du
 | Every AI-generated PR | `adversarial-code-reviewer`, ideally on a different model than the author |
 | Client technology audit | `tech-debt-auditor`, then `/engineering-panel` on the codebase |
 | Court filing or sworn statement | `opposing-counsel-reviewer`, `cross-examination-reviewer`, and `cite-check-reviewer`, then `court-clerk-reviewer` last |
+| Bambu Lab printer fault or maintenance | `bambu-h2c-technician` |
 | Any plan or decision | `devils-advocate` |
 
 ## Agents
@@ -361,6 +362,14 @@ For court filings, sworn statements, agreements, and hearing preparation. Each a
 | [automation-roi-reviewer](agents/automation-roi-reviewer.md) | sonnet | Reviews automation and AI optimization proposals for real ROI, baseline measurement, and hidden maintenance cost. Finding prefix AROI. Use when pricing or justifying an automation project. |
 | [human-in-the-loop-reviewer](agents/human-in-the-loop-reviewer.md) | sonnet | Reviews automation and AI designs for human review points, approval design, escalation, and reviewer workload. Finding prefix HITL. Use when a system makes decisions that a person may need to check. |
 
+### 3D printer repair
+
+Not a reviewer. Ask for it by name with the error code, what you saw, and what you already tried. It gives one step at a time and ends with case notes; paste those back on the next run, because a subagent remembers nothing between runs.
+
+| Agent | Model | Purpose |
+|---|---|---|
+| [bambu-h2c-technician](agents/bambu-h2c-technician.md) | opus | Diagnoses and repairs Bambu Lab printers, specializing in the H2C (Vortek induction hotend rack, dual nozzles, AMS 2 Pro, AMS HT). Use for any Bambu Lab error or HMS code, failed bed leveling, prints that come loose, clogs, hotend swap failures, AMS feed problems, part replacement, or printer maintenance. Not a document reviewer, so never select it for a PRD, TDD, policy, or code review. |
+
 ## Commands in `commands/`
 
 `/doc-review` is the automatic router. The panels below are fixed sets.
@@ -393,7 +402,7 @@ For court filings, sworn statements, agreements, and hearing preparation. Each a
 
 - One file per agent in `agents/`, with `name`, `description`, `tools`, and `model` frontmatter. Descriptions must be valid YAML (no `: ` inside the text).
 - One file per panel in `commands/`, with `description` and `argument-hint` frontmatter.
-- Reviewers have `Read, Grep, Glob`, plus `Write` only to save their findings file, and never edit the document under review. `cite-check-reviewer` also has `WebSearch` and `WebFetch`, because it must open the authorities it checks.
+- Reviewers have `Read, Grep, Glob`, plus `Write` only to save their findings file, and never edit the document under review. `cite-check-reviewer` also has `WebSearch` and `WebFetch`, because it must open the authorities it checks. `bambu-h2c-technician` is not a reviewer: it has those web tools and no `Write`.
 - Findings are categorized Blocker, Major Risk, Minor Nit. Each reviewer has its own finding prefix so findings can be traced in a ledger.
 - Each reviewer stays highly specific to its role and domain. Do not generalize an agent to cover more than one lens.
 - Reviewers never invent numbers, citations, or legal requirements.
