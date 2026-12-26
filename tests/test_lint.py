@@ -34,10 +34,12 @@ class AgentRules(LintBase):
         write(self.root, "agents/alpha-reviewer.md", "---\nname: alpha-reviewer\n")
         self.assertError("missing frontmatter")
 
+    @unittest.skipUnless(L.yaml, "PyYAML not installed")
     def test_invalid_yaml(self):
         write(self.root, "agents/alpha-reviewer.md", agent("alpha-reviewer", desc="Reviews a: b. Finding prefix ALP."))
         self.assertError("invalid YAML frontmatter", use_yaml=True)
 
+    @unittest.skipUnless(L.yaml, "PyYAML not installed")
     def test_frontmatter_not_a_mapping(self):
         write(self.root, "agents/alpha-reviewer.md", "---\n- a\n- b\n---\n" + BODY)
         self.assertError("not key: value pairs", use_yaml=True)
